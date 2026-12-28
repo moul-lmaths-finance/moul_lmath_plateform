@@ -86,5 +86,6 @@ footer{border-top:1px solid var(--trait);padding-block:26px;color:var(--doux);fo
   .accueil canvas{height:220px}
   .fiche{grid-template-columns:1fr}
   .haut nav{gap:18px}
+  .marque img{height:28px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
