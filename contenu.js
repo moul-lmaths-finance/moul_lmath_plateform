@@ -8,7 +8,7 @@ const SITE = {
 
   nom: "Moul lMaths",
   instagram: "https://www.instagram.com/moul_lmath",      // colle ici le lien de ta page
-  apropos: "Sur Moul lMaths, j'explique les maths et la finance en darija, dans des reels courts et visuels. Ici, tu retrouves le détail des calculs en fiches PDF et des simulations à manipuler toi-même. C'est pour les étudiants et pour tous les curieux qui veulent comprendre, pas juste apprendre par cœur.",
+  apropos: "Sur Moul lMathFi, j'explique les maths et la finance en darija, dans des reels courts et visuels. Ici, tu retrouves le détail des calculs en fiches PDF et des simulations à manipuler toi-même. C'est pour les étudiants et pour tous les curieux qui veulent comprendre, pas juste apprendre par cœur.",
 
   // Une ligne par PDF. Dépose le fichier à côté des autres, sans dossier.
   fiches: [
