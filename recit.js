@@ -1,5 +1,6 @@
 /* Décor de l'accueil : des lignes fines qui ondulent toutes seules et changent de forme quand on descend.
-   Formes : 0 onde, 1 tore, 2 cloches de Gauss, 3 trajectoires, 4 surface du Call. Le texte de la page n'en dépend pas. */
+   Une forme par écran : 0 onde, 1 tore, 2 cloches de Gauss, 3 trajectoires, 4 surface du Call, 5 sphère, 6 double hélice, 7 selle.
+   Le texte de la page n'en dépend pas. */
 {
 const toile = document.getElementById("recit"), calme = matchMedia("(prefers-reduced-motion:reduce)").matches;
 let rendu; if (typeof THREE !== "undefined") try { rendu = new THREE.WebGLRenderer({ canvas: toile, antialias: true, alpha: true }); } catch {}
@@ -7,7 +8,7 @@ if (!rendu) toile.remove();
 else {
   document.documentElement.classList.add("anime");
   const C = n => new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue(n).trim()), sombre = getComputedStyle(document.documentElement).colorScheme.includes("dark");
-  const LIGNES = 110, POINTS = 260, FORMES = 5, pos = new Float32Array(LIGNES * POINTS * 3), idx = [];
+  const LIGNES = 110, POINTS = 260, FORMES = 8, pos = new Float32Array(LIGNES * POINTS * 3), idx = [];
   for (let k = 0; k < LIGNES; k++) for (let i = 0; i < POINTS; i++) { pos.set([i / (POINTS - 1), k / (LIGNES - 1), (k * .61803) % 1], (k * POINTS + i) * 3); if (i) idx.push(k * POINTS + i - 1, k * POINTS + i); }
   const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setIndex(idx);
   const u = { T: { value: 0 }, S: { value: 0 }, large: { value: 1 }, voile: { value: 1 }, loin: { value: 12 }, titre: { value: 0 }, gain: { value: 1 }, cA: { value: C("--accent") }, cB: { value: C("--maille") }, cC: { value: C("--perte") }, cD: { value: C("--trace") } };
@@ -24,27 +25,30 @@ vec3 forme(int n, float a, float v, float g) {
   if (n == 1) { float p = 2. * PI * a, q = 2. * PI * v + T * .1, R = 2.75 * mix(large, 1., .35), r = 1.25 * mix(large, 1., .35), e = r + .1 * sin(3. * q + 2. * p - T * .8); p += q * 1. + T * .22; return vec3((R + e * cos(p)) * cos(q), e * sin(p), (R + e * cos(p)) * sin(q)); }
   if (n == 2) { float s = .5 + 1.5 * v + .12 * sin(T * .6 + v * 5.), m = .5 * sin(T * .35 + v * 2.6), c = (x / large - m) / s; return vec3(x, 1.95 / s * exp(-c * c / 2.) - 1.4, z); }
   if (n == 3) return vec3(x, bruit(a, g) * 1.75 * sqrt(a + .02) + (g - .5) * 3.4 * a * sqrt(a) - .1, z * .45 * smoothstep(0., .5, a));
+  if (n == 5) { float q = PI * v + T * .12, p = 2. * PI * a + T * .18, R = 2.7 * mix(large, 1., .35) * (1. + .05 * sin(4. * p + 3. * q - T * .7)); return vec3(R * cos(p) * cos(q), R * sin(p), R * cos(p) * sin(q)); }
+  if (n == 6) { float q = x / large * 1.05 + T * .4 + (v < .5 ? 0. : PI), l = (v < .5 ? v : v - .5) * 1.1, R = 1.7 - .55 * l; return vec3(x, R * sin(q + l), R * cos(q + l)); }
+  if (n == 7) { float q = x / large; return vec3(x, .085 * (q * q * .55 - z * z * 1.5) + .16 * sin(q * 1.2 - T * .6 + z * .5), z); }
   float K = 100., s0 = 40. + 120. * a, t = .01 + 2. * v, w = (.3 + .07 * sin(T * .5)) * sqrt(t), d = (log(s0 / K) + (.03 + .045) * t) / w;
   return vec3(x, (s0 * Phi(d) - K * exp(-.03 * t) * Phi(d - w)) / 80. * 4.1 - 1.9 + .05 * sin(x * 1.3 + z - T * .9), z);
 }
 void main() {
   float a = position.x, v = position.y, g = position.z, b = min(floor(S), ${FORMES - 2}.), e = S - b;
-  float m = doux((e - .28 - .18 * v - .1 * a) / .44);
+  float m = doux((e - .16 * v - .1 * a) / .74);
   vec3 A = forme(int(b), a, v, g), B = forme(int(b) + 1, a, v, g), P = mix(A, B, m);
   P.y += sin(m * PI) * .35 * sin(a * 5. + v * 7. + T * .3);
   vec4 M = modelViewMatrix * vec4(P, 1.); gl_Position = projectionMatrix * M;
   float h = clamp(P.y * .3 + .5, 0., 1.);
   teinte = mix(mix(cC, cB, smoothstep(0., .4, h)), cA, smoothstep(.35, .95, h));
   float or = step(.93, fract(g * 7.)); teinte = mix(teinte, cD, or * .9);
-  float bord = b + m > .5 && b + m < 1.5 ? 1. : smoothstep(0., .07, a) * smoothstep(1., .93, a);
+  float bord = abs(b + m - 1.) < .5 || abs(b + m - 5.) < .5 ? 1. : smoothstep(0., .07, a) * smoothstep(1., .93, a);
   opa = mix(1., bord, .9) * (.34 + .4 * or) * clamp(1.05 + (M.z + loin) * .09, .4, 1.5) * gain * mix(1., smoothstep(-.38, .12, gl_Position.x / gl_Position.w), titre) * (.75 + .5 * pow(.5 + .5 * sin(a * 9. - T * .8 + g * 6.28), 6.));
 }`,
     fragmentShader: `uniform float voile; varying vec3 teinte; varying float opa; void main() { gl_FragColor = vec4(teinte, opa * voile); }` });
   const lignes = new THREE.LineSegments(geo, mat); lignes.frustumCulled = false;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, 1, .1, 200); scene.add(lignes);
 
-  const plans = [[-2, 3.6, 12], [0, 6.4, 10.4], [3.6, 3, 12], [-3.4, 1.8, 12.4], [-6.6, 5, 11]], borne = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
-  const zone = document.querySelector(".ouverture"), texte = document.querySelector(".ouverture .texte");
+  const plans = [[-2, 3.6, 12], [0, 6.4, 10.4], [3.6, 3, 12], [-3.4, 1.8, 12.4], [-6.6, 5, 11], [2.5, 3, 12], [-3, 2.4, 12.2], [6, 5, 11]], borne = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
+  const ecrans = [...document.querySelectorAll(".ecran")];
   let W = 0, H = 0, etroit = false, recul = 1, s = 0, s1 = 0, t0 = 0, temps = 20, mx = 0, my = 0, cx = 0, cy = 0;
   function tailler() {
     W = innerWidth; H = toile.clientHeight; etroit = W < 760; rendu.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); rendu.setSize(W, H, false);
@@ -52,20 +56,19 @@ void main() {
   }
   addEventListener("resize", tailler); tailler();
   if (!calme) addEventListener("pointermove", e => { if (e.pointerType === "mouse") { mx = e.clientX / W - .5; my = e.clientY / H - .5; } });
-  const lire = () => scrollY / Math.max(1, zone.offsetHeight - innerHeight * .35);
+  /* position dans la page, en écrans : 0 = accueil, 1 = deuxième écran… */
+  const lire = () => { const y = scrollY; let i = ecrans.length - 1; while (i > 0 && ecrans[i].offsetTop > y + 1) i--; return i + borne((y - ecrans[i].offsetTop - Math.max(0, ecrans[i].offsetHeight - innerHeight)) / innerHeight); };
   if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
   s = s1 = lire();
   function image() {
-    const f = borne(s / .84) * (FORMES - 1), i = Math.min(FORMES - 2, Math.floor(f)), t = f - i, P = j => plans[borne(j, 0, FORMES - 1)], p = [0, 1, 2].map(c => { const a = P(i - 1)[c], b = P(i)[c], d = P(i + 1)[c], e = P(i + 2)[c], m = (d - a) / 2, n = (e - b) / 2, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * b + (t3 - 2 * t2 + t) * m + (3 * t2 - 2 * t3) * d + (t3 - t2) * n; });
+    const f = borne(s, 0, FORMES - 1), i = Math.min(FORMES - 2, Math.floor(f)), t = f - i, P = j => plans[borne(j, 0, FORMES - 1)], p = [0, 1, 2].map(c => { const a = P(i - 1)[c], b = P(i)[c], d = P(i + 1)[c], e = P(i + 2)[c], m = (d - a) / 2, n = (e - b) / 2, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * b + (t3 - 2 * t2 + t) * m + (3 * t2 - 2 * t3) * d + (t3 - t2) * n; });
     const r = .1 * Math.sin(temps * .13) + cx * .22, c = Math.cos(r), z = Math.sin(r);
     cam.position.set((p[0] * c + p[2] * z) * recul, (p[1] + cy * 1.2) * recul, (p[2] * c - p[0] * z) * recul); cam.lookAt(0, 0, 0); u.loin.value = cam.position.length();
-    const place = 1 - borne((s - .06) / .2), q = place * place * (3 - 2 * place);   // le décor laisse la place au titre, puis se recentre
-    cam.setViewOffset(W, H, etroit ? 0 : -W * .2 * q, etroit ? H * mix(.02, .19, q) : 0, W, H);
-    u.titre.value = etroit ? 0 : q; u.S.value = f; u.T.value = temps; u.voile.value = mix(1, .22, borne((s - 1) / .14)); rendu.render(scene, cam);
-    const o = 1 - borne((s - .05) / .13); texte.style.opacity = o; texte.style.visibility = o < .02 ? "hidden" : "";
+    cam.setViewOffset(W, H, etroit ? 0 : -W * .22, etroit ? H * .26 : 0, W, H);
+    u.titre.value = etroit ? 0 : 1; u.S.value = f; u.T.value = temps; rendu.render(scene, cam);
   }
   (function boucle(t) {
-    requestAnimationFrame(boucle); const dt = Math.min(.05, (t - t0) / 1000) || 0, k = 1 - Math.exp(-dt * 5), but = lire(); t0 = t;
+    requestAnimationFrame(boucle); const dt = Math.min(.05, (t - t0) / 1000) || 0, k = 1 - Math.exp(-dt * 4.2), but = lire(); t0 = t;
     const bouge = Math.abs(but - s) > 1e-5; s1 = calme ? but : mix(s1, but, k); s = calme ? but : mix(s, s1, k); cx = mix(cx, mx, k * .5); cy = mix(cy, my, k * .5);
     if (!calme) temps += dt; if (!calme || bouge || t < 1500) image();
   })(0);

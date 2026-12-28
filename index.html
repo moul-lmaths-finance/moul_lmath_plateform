@@ -7,8 +7,8 @@
 <meta name="description" content="Fiches PDF à télécharger et simulations interactives de maths et de finance.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="contenu.js?v=7"></script>
-<link rel="stylesheet" href="style.css?v=7">
+<script src="contenu.js?v=8"></script>
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body class="recit">
 <canvas id="recit" aria-hidden="true"></canvas>
@@ -18,33 +18,26 @@
 </div></header>
 
 <main id="haut">
-<div class="ouverture"><div class="texte">
+<section class="ecran"><div class="devant">
   <h1>Le détail des maths derrière les reels</h1>
-  <p>Télécharge les fiches de cours et manipule les simulations de maths et de finance.</p>
+  <p class="intro">Télécharge les fiches de cours et manipule les simulations de maths et de finance.</p>
   <div class="boutons"><a class="bouton" href="#simulations">Essayer une simulation</a><a class="bouton leger" href="#fiches">Voir les fiches</a></div>
-</div></div>
-<div id="suite"><div class="page">
-  <section id="simulations">
-    <div class="tete"><h2>Simulations</h2><div class="filtres" data-pour="simulations"></div></div>
-    <div class="grille" id="liste-simulations"></div>
-  </section>
-
-  <section id="fiches">
-    <div class="tete"><h2>Fiches PDF</h2><div class="filtres" data-pour="fiches"></div></div>
-    <div id="liste-fiches"></div>
-  </section>
-
-  <section id="apropos" class="apropos">
-    <h2>À propos</h2>
-    <p id="texte-apropos"></p>
-    <a class="bouton leger" id="insta" target="_blank" rel="noopener">Voir la page Instagram</a>
-  </section>
-</div></div>
+</div></section>
+<div id="simulations"></div>
+<section class="ecran" id="fiches"><div class="devant">
+  <h2>Fiches PDF</h2>
+  <div id="liste-fiches"></div>
+</div></section>
+<section class="ecran" id="apropos"><div class="devant">
+  <h2>À propos</h2>
+  <p class="intro" id="texte-apropos"></p>
+  <a class="bouton leger" id="insta" target="_blank" rel="noopener">Voir la page Instagram</a>
+  <p class="mention">Contenu éducatif. Les simulations de finance utilisent des modèles simplifiés et ne sont pas un conseil en investissement.</p>
+</div></section>
 </main>
-<footer><div class="page">Contenu éducatif. Les simulations de finance utilisent des modèles simplifiés et ne sont pas un conseil en investissement.</div></footer>
-<script src="graphe.js?v=7"></script>
-<script src="three.js?v=7"></script>
-<script src="accueil.js?v=7"></script>
-<script src="recit.js?v=7"></script>
+<script src="graphe.js?v=8"></script>
+<script src="three.js?v=8"></script>
+<script src="accueil.js?v=8"></script>
+<script src="recit.js?v=8"></script>
 </body>
 </html>
