@@ -7,7 +7,7 @@ const SITE = {
   couleurs: "zellige",
 
   nom: "Nom de ta page",
-  instagram: "https://www.instagram.com/",      // colle ici le lien de ta page
+  instagram: "https://www.instagram.com/moul_lmath",      // colle ici le lien de ta page
   apropos: "Présente-toi ici en deux ou trois phrases : ton parcours, ce que tu expliques dans tes reels et pour qui.",
 
   // Une ligne par PDF. Dépose le fichier à côté des autres, sans dossier.
