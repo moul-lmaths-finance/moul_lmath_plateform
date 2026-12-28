@@ -57,33 +57,3 @@ for (const f of SITE.fiches) {
 }
 if (!SITE.fiches.length) zoneFiches.append(el("p", "vide", "Bientôt en ligne."));
 dessinerApercus();
-
-/* Un cran de molette, un glissement du doigt ou une touche = un écran.
-   Un écran plus long que la fenêtre défile d'abord normalement jusqu'à son bord. */
-const ecrans = [...document.querySelectorAll(".ecran")], actif = () => innerHeight >= 520 && document.documentElement.classList.contains("anime");
-const courant = () => { const m = innerHeight / 2, i = ecrans.findIndex(e => { const b = e.getBoundingClientRect(); return b.top <= m && b.bottom > m; }); return i < 0 ? 0 : i; };
-const reste = (i, sens) => { const b = ecrans[i].getBoundingClientRect(); return b.height > innerHeight + 4 && (sens > 0 ? b.bottom > innerHeight + 4 : b.top < -4); };
-const viser = (i, sens = 1) => { const e = ecrans[i]; scrollTo({ top: sens > 0 ? e.offsetTop : e.offsetTop + Math.max(0, e.offsetHeight - innerHeight) }); };
-let libre = 0, dernier = 0, doigt = null;
-addEventListener("wheel", ev => {
-  if (!actif() || ev.ctrlKey || Math.abs(ev.deltaY) < Math.abs(ev.deltaX)) return;
-  const i = courant(), sens = Math.sign(ev.deltaY); if (!ecrans[i + sens] || reste(i, sens)) return; ev.preventDefault();
-  const t = performance.now(), elan = t - dernier < 90 && Math.abs(ev.deltaY) < 60; dernier = t;
-  if (t < libre || elan && libre || Math.abs(ev.deltaY) < 4) return;
-  libre = t + 700; viser(i + sens, sens);
-}, { passive: false });
-addEventListener("touchstart", ev => { doigt = actif() && ev.touches.length === 1 ? { x: ev.touches[0].clientX, y: ev.touches[0].clientY, i: courant(), de: scrollY, d: 0, pris: null } : null; }, { passive: true });
-addEventListener("touchmove", ev => {
-  if (!doigt || ev.touches.length > 1) { doigt = null; return; }
-  const d = doigt.y - ev.touches[0].clientY; doigt.d = d;
-  if (doigt.pris === null) { if (Math.abs(d) < 3) return; const s = Math.sign(d); doigt.pris = Math.abs(d) >= Math.abs(doigt.x - ev.touches[0].clientX) && !!ecrans[doigt.i + s] && !reste(doigt.i, s); }
-  if (!doigt.pris || !ev.cancelable) return; ev.preventDefault(); scrollTo({ top: doigt.de + d, behavior: "instant" });
-}, { passive: false });
-const lacher = () => { if (doigt?.pris) { const s = Math.sign(doigt.d), loin = Math.abs(doigt.d) > 36 && ecrans[doigt.i + s]; if (loin) viser(doigt.i + s, s); else scrollTo({ top: doigt.de }); } doigt = null; };
-addEventListener("touchend", lacher); addEventListener("touchcancel", lacher);
-addEventListener("keydown", ev => {
-  const s = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[ev.key]; if (!s || !actif() || ev.ctrlKey || ev.metaKey || ev.altKey) return;
-  const i = courant(); if (!ecrans[i + s] || reste(i, s)) return; ev.preventDefault(); if (performance.now() < libre) return; libre = performance.now() + 500; viser(i + s, s);
-});
-/* Si on s'arrête entre deux écrans (barre de défilement, élan), on se cale sur le plus proche */
-addEventListener("scrollend", () => { if (!actif() || doigt) return; const i = courant(), b = ecrans[i].getBoundingClientRect(); if (b.top > 3) viser(i); else if (b.bottom < innerHeight - 3 && b.top < -3) viser(i, -1); });
