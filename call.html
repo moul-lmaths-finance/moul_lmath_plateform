@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le prix d'un Call</title>
+<script src="contenu.js"></script>
+<link rel="stylesheet" href="style.css">
+<script defer src="mathjax.js"></script>
+</head>
+<body>
+<header class="haut"><div class="page"><a data-retour href="index.html#simulations">← Toutes les simulations</a></div></header>
+<main class="page sim">
+<h1>Le prix d'un Call</h1>
+<p>Un Call européen donne le droit d'acheter l'action au prix K à l'échéance. Combien vaut ce droit aujourd'hui ?</p>
+<div class="panneau"><canvas id="g" role="img" aria-label="Prix du Call selon le cours de l'action"></canvas><div class="legende"><span><i style="background:var(--accent)"></i>Prix Black-Scholes</span><span><i style="background:var(--trace)"></i>Payoff à l'échéance</span></div><div class="reglages"><label>Cours S <output></output><input type="range" id="S" min="40" max="160" step="1" value="100" data-u=" DH" data-d="0"></label><label>Prix d'exercice K <output></output><input type="range" id="K" min="60" max="140" step="1" value="100" data-u=" DH" data-d="0"></label><label>Volatilité σ <output></output><input type="range" id="sigma" min="5" max="80" step="1" value="20" data-u=" %" data-d="0"></label><label>Échéance T <output></output><input type="range" id="T" min="1" max="24" step="1" value="12" data-u=" mois" data-d="0"></label><label>Taux sans risque r <output></output><input type="range" id="taux" min="0" max="10" step="0.5" value="3" data-u=" %" data-d="1"></label></div><p class="resultat" id="r" aria-live="polite"></p></div>
+<div class="formule"><h2>La formule</h2><p class='eq'>\[ C=S\,N(d_1)-K e^{-rT}N(d_2) \]</p><p class='eq'>\[ d_1=\frac{\ln(S/K)+\left(r+\frac{\sigma^2}{2}\right)T}{\sigma\sqrt{T}} \]</p><p class='eq'>\[ d_2=d_1-\sigma\sqrt{T} \]</p><p>La tendance \(\mu\) n'apparaît pas : on réplique l'option au lieu de prédire le cours. L'action ne verse pas de dividende dans ce modèle.</p></div>
+<p class="avis">Contenu éducatif, modèle simplifié. Ce n'est pas un conseil en investissement. Investir comporte un risque de perte en capital.</p>
+</main>
+<script src="graphe.js"></script>
+<script src="call.js"></script>
+</body>
+</html>

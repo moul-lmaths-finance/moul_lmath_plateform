@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les trois portes</title>
+<script src="contenu.js"></script>
+<link rel="stylesheet" href="style.css">
+<script defer src="mathjax.js"></script>
+</head>
+<body>
+<header class="haut"><div class="page"><a data-retour href="index.html#simulations">← Toutes les simulations</a></div></header>
+<main class="page sim">
+<h1>Les trois portes</h1>
+<p>Une voiture, deux chèvres. Après ton choix, l'animateur ouvre une porte perdante. Faut-il changer ?</p>
+<div class="panneau"><div class="centre"><div class="portes" id="portes"><button type="button">1</button><button type="button">2</button><button type="button">3</button></div><p id="dit" aria-live="polite"></p><div class="boutons" id="decision" hidden><button type="button" class="bouton" id="changer">Changer</button><button type="button" class="bouton leger" id="garder">Garder</button></div><div class="boutons"><button type="button" class="bouton" id="encore" hidden>Rejouer</button></div></div></div><h2 style="font-size:1.6rem;margin:36px 0 14px">Et sur beaucoup de parties ?</h2><div class="panneau"><canvas id="g" role="img" aria-label="Fréquence de victoire selon la stratégie"></canvas><div class="legende"><span><i style="background:var(--accent)"></i>En changeant</span><span><i style="background:var(--trace)"></i>En gardant</span></div><p class="resultat" id="r" aria-live="polite"></p><div class="boutons" style="margin-top:14px"><button type="button" class="bouton" id="cent">Jouer 100 parties</button><button type="button" class="bouton" id="mille">Jouer 1 000 parties</button><button type="button" class="bouton leger" id="zero">Effacer</button></div></div>
+<div class="formule"><h2>La formule</h2><p>Ton premier choix est bon une fois sur trois. Dans les deux autres cas, l'animateur n'a qu'une seule porte perdante à ouvrir, et la porte restante cache la voiture :</p><p class='eq'>\[ \begin{aligned}&P(\text{gagner en changeant})\\&=P(\text{premier choix mauvais})=\tfrac{2}{3}\end{aligned} \]</p></div>
+
+</main>
+<script src="graphe.js"></script>
+<script src="monty-hall.js"></script>
+</body>
+</html>
