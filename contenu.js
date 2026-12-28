@@ -10,6 +10,9 @@ const SITE = {
   instagram: "https://www.instagram.com/moul_lmath",      // colle ici le lien de ta page
   apropos: "Présente-toi ici en deux ou trois phrases : ton parcours, ce que tu expliques dans tes reels et pour qui.",
 
+  // Statistiques de visite Google ("GTM-..." ou "G-..."). Mets "" pour les couper.
+  statistiques: "GTM-585JVGJC",
+
   // Une ligne par PDF. Dépose le fichier à côté des autres, sans dossier.
   fiches: [
     { titre: "La dérivée", theme: "Analyse", texte: "Du taux de variation à la tangente, avec le calcul complet pour x².", fichier: "derivee.pdf" },
