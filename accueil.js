@@ -66,23 +66,4 @@ for (const sorte of ["simulations", "fiches"]) {
   }
   afficher("Tout");
 }
-
-/* Surface z = f(x, y) qui ondule, et son plan tangent en un point qui se promène. On la fait tourner en glissant. */
-const zone = document.getElementById("courbe"), s3 = typeof THREE === "undefined" ? null : scene3D(zone, { oeil: [3.4, 6, 12.6], cible: [0, -.1, 0], cadre: 1.25, polaire: [.6, 1.35] });
-if (!s3) zone.remove();
-else {
-  let t = 0; const R = 4.6, phi = [0, 0];
-  const f = (x, y) => .78 * Math.sin(x + phi[0]) * Math.cos(.8 * y) + .3 * Math.sin(.6 * x + y + phi[1]);
-  const fx = (x, y) => .78 * Math.cos(x + phi[0]) * Math.cos(.8 * y) + .18 * Math.cos(.6 * x + y + phi[1]), fy = (x, y) => -.624 * Math.sin(x + phi[0]) * Math.sin(.8 * y) + .3 * Math.cos(.6 * x + y + phi[1]);
-  s3.scene.fog = new THREE.Fog(teinte("--fond"), 11, 21);
-  const eclat = new THREE.PointLight(teinte("--accent"), 60, 14); eclat.position.set(-3, 3.4, 2); s3.scene.add(eclat);
-  const surface = s3.nappe((u, v) => { const x = R * (2 * u - 1), y = R * (2 * v - 1); return [x, f(x, y), y]; }, h => (h + 1) / 2, { nu: 72, nv: 72, pas: 2, fond: "--fond" });
-  let a = 0, b = 0; const L = 1.15, tangent = (h, k) => [a + h, f(a, b) + fx(a, b) * h + fy(a, b) * k + .03, b + k];
-  const plan = s3.nappe((u, v) => tangent(L * (2 * u - 1), L * (2 * v - 1)), () => 1, { nu: 2, nv: 2, pas: 2, haut: "--trace", fond: "--trace", alpha: .4 }), bord = s3.ligne([[0, 0, 0], [1, 0, 0]], "--trace", 3), point = s3.boule("--encre", .11);
-  const placer = () => {
-    phi[0] = t * .22; phi[1] = -t * .3; a = 2.3 * Math.sin(t * .31 + .9); b = 1.9 * Math.cos(t * .23 + .6);
-    surface.maj(); plan.maj(); bord.maj([[-L, -L], [L, -L], [L, L], [-L, L], [-L, -L]].map(p => tangent(...p))); point.position.set(...tangent(0, 0));
-  };
-  placer();
-  if (!calme) { s3.controle.autoRotate = true; s3.controle.autoRotateSpeed = .5; s3.animer(dt => { t += dt; placer(); }); }
-}
+document.querySelectorAll("a[data-sim]").forEach(e => e.href += location.search);
