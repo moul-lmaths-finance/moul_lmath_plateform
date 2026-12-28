@@ -6,7 +6,7 @@ const SITE = {
   // Couleurs : "terracotta", "zellige", "nuit" ou "emeraude"
   couleurs: "zellige",
 
-  nom: "Nom de ta page",
+  nom: "Moul lMaths",
   instagram: "https://www.instagram.com/moul_lmath",      // colle ici le lien de ta page
   apropos: "Présente-toi ici en deux ou trois phrases : ton parcours, ce que tu expliques dans tes reels et pour qui.",
 
