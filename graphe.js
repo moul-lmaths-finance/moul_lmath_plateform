@@ -21,9 +21,9 @@ function graphe(cv, { x: [x0, x1], y: [y0, y1], nomX = "", nomY = "", formatY = 
   }
   const dedans = faire => { c.save(); c.beginPath(); c.rect(m[3], m[0] - 1, W - m[3] - m[1] + 1, H - m[0] - m[2] + 2); c.clip(); faire(); c.restore(); };
   const g = {
-    ligne(pts, coul, ep = 2, tirets = [], alpha = 1) { dedans(() => { c.globalAlpha = alpha; c.strokeStyle = couleur(coul); c.lineWidth = ep; c.lineJoin = c.lineCap = "round"; c.setLineDash(tirets); c.beginPath(); for (const p of pts) c.lineTo(X(p[0]), Y(p[1])); c.stroke(); }); },
+    ligne(pts, coul, ep = 2, tirets = [], alpha = 1) { dedans(() => { c.globalAlpha = alpha; c.strokeStyle = couleur(coul); c.lineWidth = ep; c.lineJoin = c.lineCap = "round"; c.setLineDash(tirets); c.beginPath(); for (const p of pts) c.lineTo(X(p[0]), Y(p[1])); if (ep >= 2.5) { c.globalAlpha = alpha * .16; c.lineWidth = ep * 4; c.stroke(); c.globalAlpha = alpha; c.lineWidth = ep; } c.stroke(); }); },
     courbe(f, coul, ep, tirets) { g.ligne(Array.from({ length: 241 }, (_, i) => { const v = x0 + (x1 - x0) * i / 240; return [v, f(v)]; }), coul, ep, tirets); },
-    point(a, b, coul, r = 6) { c.fillStyle = couleur(coul); c.beginPath(); c.arc(X(a), Y(b), r, 0, 7); c.fill(); }
+    point(a, b, coul, r = 6) { c.fillStyle = couleur(coul); c.globalAlpha = .2; c.beginPath(); c.arc(X(a), Y(b), r * 2.2, 0, 7); c.fill(); c.globalAlpha = 1; c.beginPath(); c.arc(X(a), Y(b), r, 0, 7); c.fill(); }
   };
   return g;
 }

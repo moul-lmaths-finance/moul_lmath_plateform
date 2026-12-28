@@ -3,8 +3,8 @@
 
 const SITE = {
 
-  // Couleurs : "terracotta", "zellige", "nuit" ou "emeraude"
-  couleurs: "zellige",
+  // Couleurs : "futur", "nuit", "zellige", "terracotta" ou "emeraude"
+  couleurs: "futur",
 
   nom: "Moul lMaths",
   instagram: "https://www.instagram.com/moul_lmath",      // colle ici le lien de ta page
