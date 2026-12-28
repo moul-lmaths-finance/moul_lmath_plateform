@@ -36,14 +36,22 @@ a{color:var(--accent)}
 .recit main,.recit footer{position:relative;z-index:1}
 .recit footer{background:var(--fond)}
 .recit .haut{position:fixed;z-index:3;inset:0 0 auto;border:0;background:linear-gradient(var(--fond) 55%,transparent)}
-.recit section{scroll-margin-top:70px}
-.ouverture{padding:110px max(20px,calc(50vw - 520px)) 40px}
-.texte{display:grid;gap:18px;justify-items:start;max-width:500px}
-.texte p{color:var(--doux);font-size:1.15rem;max-width:30em}
-html.anime .ouverture{height:500vh;height:500svh;padding-block:0}
-html.anime .texte{position:fixed;top:50vh;top:50svh;transform:translateY(-50%);max-width:min(460px,40vw)}
-html.anime #suite{padding-top:22vh;background:linear-gradient(transparent,color-mix(in srgb,var(--fond) 90%,transparent) 26vh)}
-#suite section:first-child{border-top:0}
+.ecran{padding:84px max(20px,calc(50vw - 520px)) 40px;border:0}
+.devant{max-width:520px}
+.devant h2{margin-bottom:8px}
+.intro{color:var(--doux);font-size:1.12rem;max-width:32em}
+.devant h1{margin-bottom:18px}
+.devant .intro+.boutons,.devant .intro+.bouton{margin-top:26px}
+.rangees{display:grid;gap:12px;margin-top:22px}
+.carte.rangee{flex-direction:row;align-items:center;gap:18px;max-width:none;padding:14px 18px;flex:none}
+.carte.rangee canvas{width:132px;height:88px;margin:0;flex:none}
+.rangee h3{font-size:1.2rem;margin-bottom:4px}
+.rangee p{font-size:.98rem;line-height:1.4}
+#liste-fiches{margin-top:18px}
+.devant .fiche{padding:14px 0}
+.devant .fiche p{font-size:.98rem}
+.mention{color:var(--doux);font-size:.9rem;margin-top:34px}
+.anime .ecran{min-height:100vh;min-height:100svh;display:flex;align-items:center}
 
 .boutons{display:flex;flex-wrap:wrap;gap:12px}
 .bouton{font:600 1rem Figtree,system-ui,sans-serif;min-height:46px;padding:10px 20px;border:0;clip-path:var(--coupe);--c:11px;background:var(--accent);color:var(--sur);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
@@ -112,8 +120,22 @@ footer{border-top:1px solid var(--trait);padding-block:26px;color:var(--doux);fo
 .avis{margin-top:30px;color:var(--doux);font-size:.95rem}
 
 @media(max-width:760px){
-  html.anime .texte{left:20px;right:20px;max-width:none;gap:14px;top:calc(100vh - 24px);top:calc(100svh - 24px);transform:translateY(-100%)}
-  .texte p{font-size:1.06rem}
+  .anime .ecran{align-items:flex-end;padding:40svh 20px 22px}
+  .devant{width:100%;max-width:none}
+  .devant h1{margin-bottom:12px}
+  .devant .intro{font-size:1.04rem}
+  .devant .intro+.boutons,.devant .intro+.bouton{margin-top:18px}
+  .rangees{margin-top:14px;gap:10px}
+  .carte.rangee{padding:12px 14px;gap:14px}
+  .carte.rangee canvas{width:96px;height:72px}
+  .rangee h3{font-size:1.08rem}
+  .rangee p{font-size:.93rem}
+  #liste-fiches{margin-top:8px}
+  .devant .fiche{padding:11px 0;gap:8px}
+  .devant .fiche p{display:none}
+  .devant .fiche h3{font-size:1.1rem}
+  .devant .fiche .bouton{min-height:44px;padding:8px 16px}
+  .mention{margin-top:18px;font-size:.82rem;line-height:1.4}
   .filtres{gap:4px}
   .filtres button{padding-inline:10px}
   .panneau{padding:16px}
@@ -127,3 +149,4 @@ footer{border-top:1px solid var(--trait);padding-block:26px;color:var(--doux);fo
   .marque img{height:50px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:380px){.haut .page{column-gap:8px;padding-inline:14px}.haut nav{gap:10px;font-size:.92rem}.marque img{height:44px}}

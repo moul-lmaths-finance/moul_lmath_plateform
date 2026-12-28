@@ -37,32 +37,53 @@ const apercus = {
 const dessinerApercus = () => document.querySelectorAll("[data-apercu]").forEach(c => apercus[c.dataset.apercu](c));
 addEventListener("resize", dessinerApercus);
 
-const creer = {
-  simulations(s) {
-    const a = el("a", "carte"); a.href = s.fichier + location.search;
+/* Un écran par thème de simulation, dans l'ordre de contenu.js */
+const zoneSims = document.getElementById("simulations");
+for (const theme of new Set(SITE.simulations.map(s => s.theme))) {
+  const ecran = el("section", "ecran"), devant = el("div", "devant"), liste = el("div", "rangees");
+  for (const s of SITE.simulations.filter(s => s.theme === theme)) {
+    const a = el("a", "carte rangee"), t = el("div"); a.href = s.fichier + location.search;
     if (apercus[s.fichier]) { const c = el("canvas"); c.setAttribute("aria-hidden", "true"); c.dataset.apercu = s.fichier; a.append(c); }
-    a.append(el("span", "theme", s.theme), el("h3", "", s.titre), el("p", "", s.texte), el("span", "lien", "Ouvrir la simulation"));
-    return a;
-  },
-  fiches(f) {
-    const d = el("div", "fiche"), t = el("div"), b = el("div", "boutons");
-    t.append(el("span", "theme", f.theme), el("h3", "", f.titre), el("p", "", f.texte));
-    const lire = el("a", "bouton leger", "Lire"), prendre = el("a", "bouton", "Télécharger");
-    lire.href = prendre.href = f.fichier; prendre.download = f.fichier;
-    lire.setAttribute("aria-label", "Lire " + f.titre); prendre.setAttribute("aria-label", "Télécharger " + f.titre);
-    b.append(lire, prendre); d.append(t, b); return d;
+    t.append(el("h3", "", s.titre), el("p", "", s.texte)); a.append(t); liste.append(a);
   }
-};
-for (const sorte of ["simulations", "fiches"]) {
-  const zone = document.getElementById("liste-" + sorte), barre = document.querySelector(`[data-pour=${sorte}]`);
-  const afficher = theme => {
-    zone.replaceChildren(...SITE[sorte].filter(x => theme === "Tout" || x.theme === theme).map(creer[sorte]));
-    if (!SITE[sorte].length) zone.append(el("p", "vide", "Bientôt en ligne."));
-    dessinerApercus();
-    barre.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.textContent === theme));
-  };
-  for (const t of ["Tout", ...new Set(SITE[sorte].map(x => x.theme))]) {
-    const b = el("button", "", t); b.type = "button"; b.onclick = () => afficher(t); barre.append(b);
-  }
-  afficher("Tout");
+  devant.append(el("h2", "", theme), el("p", "intro", liste.children.length > 1 ? "Des simulations à manipuler toi-même." : "Une simulation à manipuler toi-même."), liste); ecran.append(devant); zoneSims.append(ecran);
 }
+/* Les fiches */
+const zoneFiches = document.getElementById("liste-fiches");
+for (const f of SITE.fiches) {
+  const d = el("div", "fiche"), t = el("div"), b = el("div", "boutons"), lire = el("a", "bouton leger", "Lire"), prendre = el("a", "bouton", "Télécharger");
+  t.append(el("h3", "", f.titre), el("p", "", f.texte)); lire.href = prendre.href = f.fichier; prendre.download = f.fichier;
+  lire.setAttribute("aria-label", "Lire " + f.titre); prendre.setAttribute("aria-label", "Télécharger " + f.titre); b.append(lire, prendre); d.append(t, b); zoneFiches.append(d);
+}
+if (!SITE.fiches.length) zoneFiches.append(el("p", "vide", "Bientôt en ligne."));
+dessinerApercus();
+
+/* Un cran de molette, un glissement du doigt ou une touche = un écran.
+   Un écran plus long que la fenêtre défile d'abord normalement jusqu'à son bord. */
+const ecrans = [...document.querySelectorAll(".ecran")], actif = () => innerHeight >= 520 && document.documentElement.classList.contains("anime");
+const courant = () => { const m = innerHeight / 2, i = ecrans.findIndex(e => { const b = e.getBoundingClientRect(); return b.top <= m && b.bottom > m; }); return i < 0 ? 0 : i; };
+const reste = (i, sens) => { const b = ecrans[i].getBoundingClientRect(); return b.height > innerHeight + 4 && (sens > 0 ? b.bottom > innerHeight + 4 : b.top < -4); };
+const viser = (i, sens = 1) => { const e = ecrans[i]; scrollTo({ top: sens > 0 ? e.offsetTop : e.offsetTop + Math.max(0, e.offsetHeight - innerHeight) }); };
+let libre = 0, dernier = 0, doigt = null;
+addEventListener("wheel", ev => {
+  if (!actif() || ev.ctrlKey || Math.abs(ev.deltaY) < Math.abs(ev.deltaX)) return;
+  const i = courant(), sens = Math.sign(ev.deltaY); if (!ecrans[i + sens] || reste(i, sens)) return; ev.preventDefault();
+  const t = performance.now(), elan = t - dernier < 90 && Math.abs(ev.deltaY) < 60; dernier = t;
+  if (t < libre || elan && libre || Math.abs(ev.deltaY) < 4) return;
+  libre = t + 700; viser(i + sens, sens);
+}, { passive: false });
+addEventListener("touchstart", ev => { doigt = actif() && ev.touches.length === 1 ? { x: ev.touches[0].clientX, y: ev.touches[0].clientY, i: courant(), de: scrollY, d: 0, pris: null } : null; }, { passive: true });
+addEventListener("touchmove", ev => {
+  if (!doigt || ev.touches.length > 1) { doigt = null; return; }
+  const d = doigt.y - ev.touches[0].clientY; doigt.d = d;
+  if (doigt.pris === null) { if (Math.abs(d) < 3) return; const s = Math.sign(d); doigt.pris = Math.abs(d) >= Math.abs(doigt.x - ev.touches[0].clientX) && !!ecrans[doigt.i + s] && !reste(doigt.i, s); }
+  if (!doigt.pris || !ev.cancelable) return; ev.preventDefault(); scrollTo({ top: doigt.de + d, behavior: "instant" });
+}, { passive: false });
+const lacher = () => { if (doigt?.pris) { const s = Math.sign(doigt.d), loin = Math.abs(doigt.d) > 36 && ecrans[doigt.i + s]; if (loin) viser(doigt.i + s, s); else scrollTo({ top: doigt.de }); } doigt = null; };
+addEventListener("touchend", lacher); addEventListener("touchcancel", lacher);
+addEventListener("keydown", ev => {
+  const s = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[ev.key]; if (!s || !actif() || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  const i = courant(); if (!ecrans[i + s] || reste(i, s)) return; ev.preventDefault(); if (performance.now() < libre) return; libre = performance.now() + 500; viser(i + s, s);
+});
+/* Si on s'arrête entre deux écrans (barre de défilement, élan), on se cale sur le plus proche */
+addEventListener("scrollend", () => { if (!actif() || doigt) return; const i = courant(), b = ecrans[i].getBoundingClientRect(); if (b.top > 3) viser(i); else if (b.bottom < innerHeight - 3 && b.top < -3) viser(i, -1); });
