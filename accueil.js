@@ -66,4 +66,3 @@ for (const sorte of ["simulations", "fiches"]) {
   }
   afficher("Tout");
 }
-document.querySelectorAll("a[data-sim]").forEach(e => e.href += location.search);
