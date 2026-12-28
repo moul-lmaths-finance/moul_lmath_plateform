@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maths et finance : fiches et simulations</title>
 <meta name="description" content="Fiches PDF à télécharger et simulations interactives de maths et de finance.">
-<script src="contenu.js?v=3"></script>
-<link rel="stylesheet" href="style.css?v=3">
+<script src="contenu.js?v=4"></script>
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="haut"><div class="page">
@@ -21,7 +21,7 @@
       <p>Télécharge les fiches de cours et manipule les simulations de maths et de finance.</p>
       <div class="boutons"><a class="bouton" href="#simulations">Essayer une simulation</a><a class="bouton leger" href="#fiches">Voir les fiches</a></div>
     </div>
-    <canvas id="courbe" role="img" aria-label="Une surface en 3D et son plan tangent qui glisse dessus"></canvas>
+    <div class="scene" id="courbe" role="img" aria-label="Une surface en 3D et son plan tangent qui glisse dessus"></div>
   </div>
 
   <section id="simulations">
@@ -41,7 +41,9 @@
   </section>
 </main>
 <footer><div class="page">Contenu éducatif. Les simulations de finance utilisent des modèles simplifiés et ne sont pas un conseil en investissement.</div></footer>
-<script src="graphe.js?v=3"></script>
-<script src="accueil.js?v=3"></script>
+<script src="graphe.js?v=4"></script>
+<script src="three.js"></script>
+<script src="scene3d.js?v=4"></script>
+<script src="accueil.js?v=4"></script>
 </body>
 </html>

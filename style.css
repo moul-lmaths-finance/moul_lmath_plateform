@@ -2,7 +2,7 @@
 @font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 
 /* ===== PALETTES ===== */
-:root,[data-couleurs=futur]{color-scheme:dark;--fond:#060B26;--carte:#0D1540;--encre:#EAF0FF;--doux:#A3B0DC;--accent:#4DE4DC;--sur:#04122B;--trace:#FFB648;--trait:#2A3672;--maille:#3350F0}
+:root,[data-couleurs=futur]{color-scheme:dark;--fond:#060B26;--carte:#0D1540;--encre:#EAF0FF;--doux:#A3B0DC;--accent:#4DE4DC;--sur:#04122B;--trace:#FFB648;--trait:#2A3672;--maille:#3350F0;--perte:#8F7BFF}
 [data-couleurs=terracotta]{color-scheme:light;--fond:#F6F0E7;--carte:#FFFBF5;--encre:#33321A;--doux:#5F6350;--accent:#8A5540;--sur:#FFFFFF;--trace:#6A735C;--trait:#DDD2C2}
 [data-couleurs=zellige]{color-scheme:light;--fond:#EFF5F6;--carte:#FFFFFF;--encre:#10333F;--doux:#48666F;--accent:#0E6675;--sur:#FFFFFF;--trace:#D2603F;--trait:#C9DADD}
 [data-couleurs=nuit]{color-scheme:dark;--fond:#111A2E;--carte:#1A2540;--encre:#F1EDE2;--doux:#AEB6C8;--accent:#E0B95B;--sur:#1A1A1A;--trace:#7FB3D5;--trait:#33405F}
@@ -34,8 +34,7 @@ a{color:var(--accent)}
 .accueil>div{position:relative;z-index:1;max-width:540px;pointer-events:none}
 .accueil>div a{pointer-events:auto}
 .accueil p{font-size:1.15rem;color:var(--doux);margin:20px 0 28px;max-width:30em}
-.accueil canvas{position:absolute;top:0;right:calc((100vw - 100%)/-2);width:min(60vw,860px);height:100%;-webkit-mask:linear-gradient(90deg,transparent 4%,#000 34%);mask:linear-gradient(90deg,transparent 4%,#000 34%);cursor:grab;touch-action:pan-y}
-.accueil canvas:active{cursor:grabbing}
+.accueil .scene{position:absolute;max-width:none;z-index:0;pointer-events:auto;top:0;right:calc((100vw - 100%)/-2);width:min(60vw,860px);height:100%;-webkit-mask:linear-gradient(90deg,transparent 4%,#000 34%);mask:linear-gradient(90deg,transparent 4%,#000 34%);}
 .boutons{display:flex;flex-wrap:wrap;gap:12px}
 .bouton{font:600 1rem Figtree,system-ui,sans-serif;min-height:46px;padding:10px 20px;border:0;clip-path:var(--coupe);--c:11px;background:var(--accent);color:var(--sur);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
 .bouton.leger{background:color-mix(in srgb,var(--accent) 16%,var(--fond));color:var(--accent)}
@@ -69,6 +68,14 @@ footer{border-top:1px solid var(--trait);padding-block:26px;color:var(--doux);fo
 .sim>p{color:var(--doux);font-size:1.1rem;margin:12px 0 24px;max-width:38em}
 .panneau{padding:22px}
 .panneau canvas{width:100%;height:clamp(270px,45vw,420px);display:block}
+.scene{position:relative;overflow:hidden;cursor:grab}
+.scene:active{cursor:grabbing}
+.scene canvas,.panneau .scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.panneau .scene{height:clamp(320px,48vw,500px);margin-inline:-10px}
+.et{position:absolute;left:0;top:0;font-size:.8rem;line-height:1;color:var(--doux);white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
+.et.fort{color:var(--encre);font-weight:600;font-size:.9rem}
+.vues{align-items:center;margin-bottom:8px}
+.aide{color:var(--doux);font-size:.9rem;margin-left:auto}
 .reglages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px 28px;margin:14px 0}
 .reglages label{display:block}
 .reglages output{float:right;font-weight:600;font-variant-numeric:tabular-nums}
@@ -90,15 +97,20 @@ footer{border-top:1px solid var(--trait);padding-block:26px;color:var(--doux);fo
 .portes button:disabled{cursor:default}
 .portes .choisie{outline:4px solid var(--trace);outline-offset:3px}
 .portes .ouverte{background:transparent;border-color:var(--trait);color:var(--encre);font-size:clamp(.95rem,4vw,1.15rem)}
+.portes.compact{margin-top:14px}.portes.compact button{aspect-ratio:auto;min-height:48px;font-size:1.1rem}
 .centre{text-align:center}.centre .boutons{justify-content:center;margin-top:12px}
 .avis{margin-top:30px;color:var(--doux);font-size:.95rem}
 
 @media(max-width:760px){
   .accueil{min-height:0;padding-block:34px 0}
-  .accueil canvas{position:static;width:calc(100% + 40px);margin-inline:-20px;height:320px;-webkit-mask:none;mask:none}
+  .accueil .scene{position:relative;right:auto;width:calc(100% + 40px);margin-inline:-20px;height:320px;-webkit-mask:none;mask:none}
   .filtres{gap:4px}
   .filtres button{padding-inline:10px}
   .panneau{padding:16px}
+  .et.large{display:none}
+  .panneau #scene{height:260px}
+  .vues{padding-left:14px}
+  .aide{flex-basis:100%;margin:2px 0 0 10px}
   .fiche{grid-template-columns:1fr}
   .haut nav{gap:18px}
   .marque img{height:28px}

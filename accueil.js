@@ -67,39 +67,22 @@ for (const sorte of ["simulations", "fiches"]) {
   afficher("Tout");
 }
 
-/* Surface z = f(x, y) et son plan tangent en un point qui se promène. On la fait tourner en glissant. */
-const surface = document.getElementById("courbe"), f = (x, y) => .75 * Math.sin(x) * Math.cos(.8 * y) + .25 * Math.sin(.6 * x + y);
-const fx = (x, y) => .75 * Math.cos(x) * Math.cos(.8 * y) + .15 * Math.cos(.6 * x + y), fy = (x, y) => -.6 * Math.sin(x) * Math.sin(.8 * y) + .25 * Math.cos(.6 * x + y);
-const N = 30, R = 3.7, rvb = n => [1, 3, 5].map(i => parseInt((couleur(n) || couleur("--trait")).slice(i, i + 2), 16));
-const bas = rvb("--maille"), haut = rvb("--accent"), teintes = Array.from({ length: 24 }, (_, i) => `rgb(${bas.map((b, k) => Math.round(b + (haut[k] - b) * i / 23))})`);
-let tour = 0, temps = 0;
-function dessinerSurface() {
-  const d = Math.min(devicePixelRatio || 1, 2), W = surface.clientWidth, H = surface.clientHeight, c = surface.getContext("2d");
-  if (surface.width !== Math.round(W * d) || surface.height !== Math.round(H * d)) { surface.width = Math.round(W * d); surface.height = Math.round(H * d); }
-  c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H); c.lineJoin = "round";
-  const angle = .65 + tour + temps * .05, ca = Math.cos(angle), sa = Math.sin(angle), e = Math.min(W / 9.4, H / 6.4), ci = Math.cos(.95), si = Math.sin(.95);
-  const proj = (x, y, z) => { const u = x * ca - y * sa, v = x * sa + y * ca, p = 13 / (13 + v * si - z * ci); return [W * .52 + u * e * p, H * .5 - (v * ci + z * si * 1.25) * e * p, v]; };
-  const pts = [], S = i => -R + 2 * R * i / N;
-  for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) { const x = S(i), y = S(j), z = f(x, y); pts.push([...proj(x, y, z), z]); }
-  const mailles = [];
-  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const k = i * (N + 1) + j, q = [pts[k], pts[k + 1], pts[k + N + 2], pts[k + N + 1]]; mailles.push([q[0][2] + q[2][2], q]); }
-  mailles.sort((a, b) => b[0] - a[0]);
-  const trace = q => { c.beginPath(); q.forEach(p => c.lineTo(p[0], p[1])); c.closePath(); };
-  c.fillStyle = couleur("--fond"); c.lineWidth = 1.1;
-  for (const [v, q] of mailles) {
-    const t = Math.max(0, Math.min(1, ((q[0][3] + q[2][3]) / 2 + .95) / 1.9));
-    trace(q); c.globalAlpha = 1; c.fill(); c.globalAlpha = Math.max(.25, Math.min(1, .72 - v * .06)); c.strokeStyle = teintes[Math.round(t * 23)]; c.stroke();
-  }
-  const a = 1.9 * Math.sin(temps * .31 + .9), b = 1.7 * Math.cos(temps * .23 + 2.4), z = f(a, b), p = fx(a, b), r = fy(a, b), L = 1.05;
-  const plan = [[-L, -L], [L, -L], [L, L], [-L, L]].map(([h, k]) => proj(a + h, b + k, z + p * h + r * k));
-  trace(plan); c.fillStyle = c.strokeStyle = couleur("--trace"); c.globalAlpha = .28; c.fill(); c.globalAlpha = 1; c.lineWidth = 2; c.stroke();
-  const o = proj(a, b, z); c.fillStyle = couleur("--encre"); c.beginPath(); c.arc(o[0], o[1], 5, 0, 7); c.fill();
+/* Surface z = f(x, y) qui ondule, et son plan tangent en un point qui se promène. On la fait tourner en glissant. */
+const zone = document.getElementById("courbe"), s3 = typeof THREE === "undefined" ? null : scene3D(zone, { oeil: [3.4, 6, 12.6], cible: [0, -.1, 0], cadre: 1.25, polaire: [.6, 1.35] });
+if (!s3) zone.remove();
+else {
+  let t = 0; const R = 4.6, phi = [0, 0];
+  const f = (x, y) => .78 * Math.sin(x + phi[0]) * Math.cos(.8 * y) + .3 * Math.sin(.6 * x + y + phi[1]);
+  const fx = (x, y) => .78 * Math.cos(x + phi[0]) * Math.cos(.8 * y) + .18 * Math.cos(.6 * x + y + phi[1]), fy = (x, y) => -.624 * Math.sin(x + phi[0]) * Math.sin(.8 * y) + .3 * Math.cos(.6 * x + y + phi[1]);
+  s3.scene.fog = new THREE.Fog(teinte("--fond"), 11, 21);
+  const eclat = new THREE.PointLight(teinte("--accent"), 60, 14); eclat.position.set(-3, 3.4, 2); s3.scene.add(eclat);
+  const surface = s3.nappe((u, v) => { const x = R * (2 * u - 1), y = R * (2 * v - 1); return [x, f(x, y), y]; }, h => (h + 1) / 2, { nu: 72, nv: 72, pas: 2, fond: "--fond" });
+  let a = 0, b = 0; const L = 1.15, tangent = (h, k) => [a + h, f(a, b) + fx(a, b) * h + fy(a, b) * k + .03, b + k];
+  const plan = s3.nappe((u, v) => tangent(L * (2 * u - 1), L * (2 * v - 1)), () => 1, { nu: 2, nv: 2, pas: 2, haut: "--trace", fond: "--trace", alpha: .4 }), bord = s3.ligne([[0, 0, 0], [1, 0, 0]], "--trace", 3), point = s3.boule("--encre", .11);
+  const placer = () => {
+    phi[0] = t * .22; phi[1] = -t * .3; a = 2.3 * Math.sin(t * .31 + .9); b = 1.9 * Math.cos(t * .23 + .6);
+    surface.maj(); plan.maj(); bord.maj([[-L, -L], [L, -L], [L, L], [-L, L], [-L, -L]].map(p => tangent(...p))); point.position.set(...tangent(0, 0));
+  };
+  placer();
+  if (!calme) { s3.controle.autoRotate = true; s3.controle.autoRotateSpeed = .5; s3.animer(dt => { t += dt; placer(); }); }
 }
-let prise = null, visible = true, dernier = 0;
-surface.addEventListener("pointerdown", ev => { prise = ev.clientX; surface.setPointerCapture(ev.pointerId); });
-surface.addEventListener("pointermove", ev => { if (prise === null) return; tour += (ev.clientX - prise) * .008; prise = ev.clientX; if (calme) dessinerSurface(); });
-for (const fin of ["pointerup", "pointercancel"]) surface.addEventListener(fin, () => prise = null);
-const calme = matchMedia("(prefers-reduced-motion:reduce)").matches;
-new IntersectionObserver(([x]) => visible = x.isIntersecting).observe(surface);
-if (calme) { dessinerSurface(); addEventListener("resize", dessinerSurface); }
-else (function boucle(t) { if (visible) { temps += Math.min(50, t - dernier) / 1000; dessinerSurface(); } dernier = t; requestAnimationFrame(boucle); })(0);

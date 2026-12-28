@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trajectoires d'un cours de Bourse</title>
-<script src="contenu.js?v=3"></script>
-<link rel="stylesheet" href="style.css?v=3">
+<script src="contenu.js?v=4"></script>
+<link rel="stylesheet" href="style.css?v=4">
 <script defer src="mathjax.js"></script>
 </head>
 <body>
@@ -13,11 +13,13 @@
 <main class="page sim">
 <h1>Trajectoires d'un cours de Bourse</h1>
 <p>Quarante futurs possibles pour une action qui vaut 100 DH aujourd'hui.</p>
-<div class="panneau"><canvas id="g" role="img" aria-label="Trajectoires simulées sur douze mois"></canvas><div class="legende"><span><i style="background:var(--trace)"></i>Trajectoires simulées</span><span><i style="background:var(--accent)"></i>Moyenne théorique</span></div><div class="reglages"><label>Tendance μ <output></output><input type="range" id="mu" min="-20" max="30" step="1" value="8" data-u=" %" data-d="0"></label><label>Volatilité σ <output></output><input type="range" id="sigma" min="1" max="60" step="1" value="20" data-u=" %" data-d="0"></label></div><p class="resultat" id="r" aria-live="polite"></p><div class="boutons" style="margin-top:14px"><button type="button" class="bouton" id="tirer">Nouvelles trajectoires</button></div></div>
+<div class="panneau"><canvas id="g" role="img" aria-label="Trajectoires simulées sur douze mois"></canvas><div class="legende"><span><i style="background:var(--trace)"></i>Finit au-dessus de 100 DH</span><span><i style="background:var(--perte)"></i>Finit en dessous</span><span><i style="background:var(--accent)"></i>Moyenne théorique</span></div><div class="reglages"><label>Tendance μ <output></output><input type="range" id="mu" min="-20" max="30" step="1" value="8" data-u=" %" data-d="0"></label><label>Volatilité σ <output></output><input type="range" id="sigma" min="1" max="60" step="1" value="20" data-u=" %" data-d="0"></label></div><p class="resultat" id="r" aria-live="polite"></p><div class="boutons" style="margin-top:14px"><button type="button" class="bouton" id="tirer">Nouvelles trajectoires</button></div></div>
 <div class="formule"><h2>La formule</h2><p>Le cours suit un mouvement brownien géométrique (GBM) :</p><p class='eq'>\[ dS_t=\mu S_t\,dt+\sigma S_t\,dW_t \]</p><p class='eq'>\[ S_t=S_0\,e^{\left(\mu-\frac{\sigma^2}{2}\right)t+\sigma W_t} \]</p><p class='eq'>\[ E[S_t]=S_0\,e^{\mu t} \]</p></div>
 <p class="avis">Contenu éducatif, modèle simplifié. Ce n'est pas un conseil en investissement. Investir comporte un risque de perte en capital.</p>
 </main>
-<script src="graphe.js?v=3"></script>
-<script src="bourse.js?v=3"></script>
+<script src="graphe.js?v=4"></script>
+<script src="three.js"></script>
+<script src="scene3d.js?v=4"></script>
+<script src="bourse.js?v=4"></script>
 </body>
 </html>
