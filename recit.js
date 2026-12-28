@@ -56,8 +56,11 @@ void main() {
   }
   addEventListener("resize", tailler); tailler();
   if (!calme) addEventListener("pointermove", e => { if (e.pointerType === "mouse") { mx = e.clientX / W - .5; my = e.clientY / H - .5; } });
-  /* position dans la page, en écrans : 0 = accueil, 1 = deuxième écran… */
-  const lire = () => { const y = scrollY; let i = ecrans.length - 1; while (i > 0 && ecrans[i].offsetTop > y + 1) i--; return i + borne((y - ecrans[i].offsetTop - Math.max(0, ecrans[i].offsetHeight - innerHeight)) / innerHeight); };
+  /* position dans la page, en écrans : 0 = accueil centré, 1 = deuxième écran centré… Le défilement reste celui du navigateur. */
+  let reperes = [];
+  const mesurer = () => { const fin = document.documentElement.scrollHeight - innerHeight; reperes = ecrans.map(e => borne(e.offsetTop + e.offsetHeight / 2 - innerHeight / 2, 0, fin)); };
+  const lire = () => { const y = scrollY; let i = 0; while (i < reperes.length - 2 && y > reperes[i + 1]) i++; return i + borne((y - reperes[i]) / Math.max(1, reperes[i + 1] - reperes[i])); };
+  new ResizeObserver(mesurer).observe(document.body); mesurer();
   if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
   s = s1 = lire();
   function image() {
@@ -68,7 +71,7 @@ void main() {
     u.titre.value = etroit ? 0 : 1; u.S.value = f; u.T.value = temps; rendu.render(scene, cam);
   }
   (function boucle(t) {
-    requestAnimationFrame(boucle); const dt = Math.min(.05, (t - t0) / 1000) || 0, k = 1 - Math.exp(-dt * 4.2), but = lire(); t0 = t;
+    requestAnimationFrame(boucle); const dt = Math.min(.05, (t - t0) / 1000) || 0, k = 1 - Math.exp(-dt * 9), but = lire(); t0 = t;
     const bouge = Math.abs(but - s) > 1e-5; s1 = calme ? but : mix(s1, but, k); s = calme ? but : mix(s, s1, k); cx = mix(cx, mx, k * .5); cy = mix(cy, my, k * .5);
     if (!calme) temps += dt; if (!calme || bouge || t < 1500) image();
   })(0);

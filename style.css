@@ -35,9 +35,10 @@ a{color:var(--accent)}
 #recit{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block}
 .recit main,.recit footer{position:relative;z-index:1}
 .recit footer{background:var(--fond)}
-.recit .haut{position:fixed;z-index:3;inset:0 0 auto;border:0;background:linear-gradient(var(--fond) 55%,transparent)}
+.recit .haut{position:fixed;z-index:3;inset:0 0 auto;border:0;background:linear-gradient(var(--fond) 78%,transparent)}
 .ecran{padding:84px max(20px,calc(50vw - 520px)) 40px;border:0}
 .devant{max-width:520px}
+.devant h1,.devant h2,.devant .intro,.devant .fiche h3,.mention{text-shadow:0 0 6px var(--fond),0 0 14px var(--fond),0 0 26px var(--fond),0 0 40px var(--fond)}
 .devant h2{margin-bottom:8px}
 .intro{color:var(--doux);font-size:1.12rem;max-width:32em}
 .devant h1{margin-bottom:18px}
@@ -51,7 +52,8 @@ a{color:var(--accent)}
 .devant .fiche{padding:14px 0}
 .devant .fiche p{font-size:.98rem}
 .mention{color:var(--doux);font-size:.9rem;margin-top:34px}
-.anime .ecran{min-height:100vh;min-height:100svh;display:flex;align-items:center}
+.anime .ecran{min-height:78vh;min-height:78svh;display:flex;align-items:center;padding-block:40px}
+.anime .ecran:first-child,.anime .ecran:last-child{min-height:100vh;min-height:100svh;padding-top:84px}
 
 .boutons{display:flex;flex-wrap:wrap;gap:12px}
 .bouton{font:600 1rem Figtree,system-ui,sans-serif;min-height:46px;padding:10px 20px;border:0;clip-path:var(--coupe);--c:11px;background:var(--accent);color:var(--sur);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
@@ -120,7 +122,8 @@ footer{border-top:1px solid var(--trait);padding-block:26px;color:var(--doux);fo
 .avis{margin-top:30px;color:var(--doux);font-size:.95rem}
 
 @media(max-width:760px){
-  .anime .ecran{align-items:flex-end;padding:40svh 20px 22px}
+  .anime .ecran{min-height:0;align-items:flex-end;padding:26vh 20px 22px;padding-top:26svh}
+  .anime .ecran:first-child{padding-top:40svh}
   .devant{width:100%;max-width:none}
   .devant h1{margin-bottom:12px}
   .devant .intro{font-size:1.04rem}
