@@ -25,6 +25,8 @@ a{color:var(--accent)}
 .haut a{color:var(--encre);text-decoration:none;display:inline-block;padding:10px 0}
 .haut a:hover{color:var(--accent)}
 .marque{font:500 1.25rem Spectral,Georgia,serif}
+.marque img{display:block;height:44px;width:auto}
+[data-couleurs=nuit] .marque img{filter:brightness(0) invert(1)}
 .haut nav{display:flex;gap:22px}
 
 .accueil{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding-block:56px}
