@@ -36,3 +36,4 @@ function reglages(dessiner) {
   document.fonts?.ready.then(maj); maj(); return maj;
 }
 document.querySelectorAll("a[data-retour]").forEach(a => a.href = "index.html" + location.search + "#simulations");
+document.querySelectorAll("a[data-accueil]").forEach(a => a.href = "index.html" + location.search);
