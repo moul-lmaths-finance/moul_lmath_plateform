@@ -37,19 +37,11 @@ a{color:var(--accent)}
 .recit footer{background:var(--fond)}
 .recit .haut{position:fixed;z-index:3;inset:0 0 auto;border:0;background:linear-gradient(var(--fond) 55%,transparent)}
 .recit section{scroll-margin-top:70px}
-.pas{padding:110px max(20px,calc(50vw - 520px)) 40px}
-.texte{display:grid;gap:14px;justify-items:start;max-width:470px}
-.texte h2{font-size:clamp(1.9rem,4.2vw,3.1rem)}
-.texte p{color:var(--doux);font-size:1.12rem}
-.texte .valeur{color:var(--encre);font-variant-numeric:tabular-nums}
-.valeur b{color:var(--accent);font-size:1.35em}
-.texte .descends{display:flex;align-items:center;gap:12px;color:var(--encre)}
-.descends svg{flex:none;color:var(--accent);animation:descends 2.4s ease-in-out infinite}
-@keyframes descends{50%{transform:translateY(7px)}}
-html:not(.anime) .valeur,html:not(.anime) .descends{display:none}
-html.anime .pas{height:240vh;height:240svh;padding-block:0}
-html.anime .pas:first-child{height:200vh;height:200svh}
-html.anime .texte{position:fixed;top:50vh;top:50svh;transform:translateY(-50%);max-width:min(400px,36vw)}
+.ouverture{padding:110px max(20px,calc(50vw - 520px)) 40px}
+.texte{display:grid;gap:18px;justify-items:start;max-width:500px}
+.texte p{color:var(--doux);font-size:1.15rem;max-width:30em}
+html.anime .ouverture{height:500vh;height:500svh;padding-block:0}
+html.anime .texte{position:fixed;top:50vh;top:50svh;transform:translateY(-50%);max-width:min(460px,40vw)}
 html.anime #suite{padding-top:22vh;background:linear-gradient(transparent,color-mix(in srgb,var(--fond) 90%,transparent) 26vh)}
 #suite section:first-child{border-top:0}
 
@@ -120,8 +112,8 @@ footer{border-top:1px solid var(--trait);padding-block:26px;color:var(--doux);fo
 .avis{margin-top:30px;color:var(--doux);font-size:.95rem}
 
 @media(max-width:760px){
-  html.anime .texte{left:20px;right:20px;max-width:none;gap:10px;top:calc(100vh - 24px);top:calc(100svh - 24px);transform:translateY(-100%)}
-  .texte p{font-size:1.04rem}
+  html.anime .texte{left:20px;right:20px;max-width:none;gap:14px;top:calc(100vh - 24px);top:calc(100svh - 24px);transform:translateY(-100%)}
+  .texte p{font-size:1.06rem}
   .filtres{gap:4px}
   .filtres button{padding-inline:10px}
   .panneau{padding:16px}
@@ -134,4 +126,4 @@ footer{border-top:1px solid var(--trait);padding-block:26px;color:var(--doux);fo
   .haut nav{gap:14px}
   .marque img{height:50px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.descends svg{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
