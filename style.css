@@ -24,10 +24,11 @@ a{color:var(--accent)}
 .haut{border-bottom:1px solid var(--trait)}
 .haut .page{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding-block:8px}
 .haut a{color:var(--encre);text-decoration:none;display:inline-block;padding:10px 0}
+.haut .marque{padding:4px 0}
 .haut a:hover{color:var(--accent)}
 .marque{font:500 1.25rem Oxanium,Figtree,sans-serif}
-.marque img{display:block;height:44px;width:auto}
-[data-couleurs=futur] .marque img,[data-couleurs=nuit] .marque img{filter:brightness(0) invert(1)}
+.marque img{display:block;height:64px;width:auto}
+[data-couleurs=zellige] .marque img,[data-couleurs=terracotta] .marque img,[data-couleurs=emeraude] .marque img{content:url(logo-clair.svg)}
 .haut nav{display:flex;gap:22px}
 
 .accueil{position:relative;display:grid;align-items:center;min-height:600px;padding-block:56px}
@@ -112,7 +113,8 @@ footer{border-top:1px solid var(--trait);padding-block:26px;color:var(--doux);fo
   .vues{padding-left:14px}
   .aide{flex-basis:100%;margin:2px 0 0 10px}
   .fiche{grid-template-columns:1fr}
-  .haut nav{gap:18px}
-  .marque img{height:28px}
+  .haut .page{column-gap:12px}
+  .haut nav{gap:14px}
+  .marque img{height:50px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
