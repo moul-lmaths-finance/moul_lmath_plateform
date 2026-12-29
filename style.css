@@ -161,3 +161,10 @@ footer{border-top:1px solid var(--trait);padding-block:26px;color:var(--doux);fo
 .choix .non{background:transparent;color:var(--encre)}
 .choix .oui{background:#9AD8FF;color:#04122B}
 .gerer{font:inherit;color:var(--accent);background:none;border:0;padding:12px 0;cursor:pointer;text-decoration:underline}
+
+/* ===== Page legal.html ===== */
+.texte-legal h2{font-size:1.45rem;margin:38px 0 10px}
+.texte-legal p,.texte-legal ul{max-width:42em;margin-top:0;margin-bottom:12px}
+.texte-legal ul{padding-left:1.2em}
+.texte-legal li{margin-bottom:8px}
+.texte-legal{padding-bottom:48px}

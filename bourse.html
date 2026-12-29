@@ -6,8 +6,8 @@
 <title>Stock price paths | Moul lMathFi</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="contenu.js?v=12"></script>
-<link rel="stylesheet" href="style.css?v=12">
+<script src="contenu.js?v=13"></script>
+<link rel="stylesheet" href="style.css?v=13">
 <script defer src="mathjax.js"></script>
 </head>
 <body>
@@ -17,12 +17,12 @@
 <p>Forty possible futures for a stock worth 100 DH today.</p>
 <div class="panneau"><canvas id="g" role="img" aria-label="Simulated paths over twelve months"></canvas><div class="legende"><span><i style="background:var(--trace)"></i>Ends above 100 DH</span><span><i style="background:var(--perte)"></i>Ends below</span><span><i style="background:var(--accent)"></i>Theoretical mean</span></div><div class="reglages"><label>Drift μ <output></output><input type="range" id="mu" min="-20" max="30" step="1" value="8" data-u="%" data-d="0"></label><label>Volatility σ <output></output><input type="range" id="sigma" min="1" max="60" step="1" value="20" data-u="%" data-d="0"></label></div><p class="resultat" id="r" aria-live="polite"></p><div class="boutons" style="margin-top:14px"><button type="button" class="bouton" id="tirer">New paths</button></div></div>
 <div class="formule"><h2>The formula</h2><p>The price follows a geometric Brownian motion (GBM):</p><p class='eq'>\[ dS_t=\mu S_t\,dt+\sigma S_t\,dW_t \]</p><p class='eq'>\[ S_t=S_0\,e^{\left(\mu-\frac{\sigma^2}{2}\right)t+\sigma W_t} \]</p><p class='eq'>\[ E[S_t]=S_0\,e^{\mu t} \]</p></div>
-<p class="avis">Educational content, simplified model. This is not investment advice. Investing carries a risk of capital loss.</p>
+<p class="avis">Educational content, simplified model. This is not investment advice. Investing carries a risk of capital loss. <a href="legal.html">Legal and privacy</a></p>
 </main>
-<script src="graphe.js?v=12"></script>
-<script src="three.js?v=12"></script>
-<script src="scene3d.js?v=12"></script>
-<script src="bourse.js?v=12"></script>
-<script src="stats.js?v=12"></script>
+<script src="graphe.js?v=13"></script>
+<script src="three.js?v=13"></script>
+<script src="scene3d.js?v=13"></script>
+<script src="bourse.js?v=13"></script>
+<script src="stats.js?v=13"></script>
 </body>
 </html>
