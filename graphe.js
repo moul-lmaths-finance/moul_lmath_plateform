@@ -1,6 +1,6 @@
 /* Petite boîte à outils pour dessiner des graphiques (couleurs de la palette choisie) */
 const couleur = nom => getComputedStyle(document.documentElement).getPropertyValue(nom).trim();
-const nombre = (n, d = 2) => (Math.abs(n) < 1e-9 ? 0 : n).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const nombre = (n, d = 2) => (Math.abs(n) < 1e-9 ? 0 : n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 
 function graphe(cv, { x: [x0, x1], y: [y0, y1], nomX = "", nomY = "", formatY = v => nombre(v, 0), nu = false }) {
   const d = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;

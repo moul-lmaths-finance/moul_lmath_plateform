@@ -8,7 +8,7 @@ const vues = deuxVues(cv, { oeil: [-6.8, 4.6, 13.6], cible: [-.1, -.6, 0], cadre
   const bouts = new THREE.InstancedMesh(new THREE.SphereGeometry(.085, 14, 10), new THREE.MeshBasicMaterial(), N); bouts.frustumCulled = false; s.scene.add(fils, bouts);
   s.ligne([[X(0), -2.3, 2.9], [X(12), -2.3, 2.9], [X(12), -2.3, -2.9], [X(0), -2.3, -2.9], [X(0), -2.3, 2.9]], "--trait", 1.5);
   for (const m of [0, 3, 6, 9, 12]) s.texte(m, [X(m), -2.65, 3.1]);
-  s.texte("Mois", [X(6), -3.15, 3.3]); s.texte("Cours (DH)", [X(0), 2.75, 2.9]);
+  s.texte("Months", [X(6), -3.15, 3.3]); s.texte("Price (DH)", [X(0), 2.75, 2.9]);
   let m = 0, haut = 160; const Y = p => p / haut * 4.7 - 2.3;
   const o = { fils, bouts, Y, regler: (a, b) => { m = a; haut = b; }, part: 1, reperes: [0, 1, 2, 3].map(() => s.texte("", null)),
     moyenne: s.nappe((u, v) => [X(12 * u), Y(S0 * Math.exp(m * u)), 2.9 - 5.8 * v], () => 1, { nu: 24, nv: 8, pas: 8, alpha: .22 }), bord: s.ligne([[0, 0, 0], [1, 0, 0]], "--accent", 4), cent: s.ligne([[0, 0, 0], [1, 0, 0]], "--doux", 1.5, { tirets: .12 }) };
@@ -34,11 +34,11 @@ const maj = vues.auChangement = reglages(({ mu, sigma }) => {
   const haut = Math.max(160, ...chemins.map(c => Math.max(...c.map(p => p[1])))) * 1.03;
   if (vues.en3D) dessiner3D(chemins, m, haut);
   else {
-    const g = graphe(cv, { x: [0, 12], y: [0, haut], nomX: "Mois", nomY: "Cours (DH)" });
+    const g = graphe(cv, { x: [0, 12], y: [0, haut], nomX: "Months", nomY: "Price (DH)" });
     chemins.forEach(c => g.ligne(c, c[PAS][1] < S0 ? "--perte" : "--trace", 1.3, [], .6)); g.courbe(t => S0 * Math.exp(m * t / 12), "--accent", 3.5);
   }
   const finaux = chemins.map(c => c[PAS][1]), bas = finaux.filter(v => v < S0).length;
-  document.getElementById("r").innerHTML = `Moyenne théorique dans un an : <strong>${nombre(S0 * Math.exp(m))} DH</strong>. Ici, ${bas} trajectoires sur ${N} finissent sous 100 DH.`;
+  document.getElementById("r").innerHTML = `Theoretical mean in one year: <strong>${nombre(S0 * Math.exp(m))} DH</strong>. Here, ${bas} of the ${N} paths end below 100 DH.`;
 });
 let arret;
 function derouler() { if (!vues.en3D || calme) return; arret?.(); let t = 0; montrer(0); arret = vues.s.animer(dt => { t += dt / 2.2; montrer(Math.min(1, t)); return t < 1; }); }

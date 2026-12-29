@@ -21,9 +21,9 @@ function effacer() {                                                     // retr
 }
 function demander() {
   document.querySelector(".bandeau")?.remove();
-  const b = document.createElement("div"); b.className = "bandeau"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "Cookies de statistiques");
-  b.innerHTML = `<button type="button" class="sans">Continuer sans accepter</button><p>Google Analytics utilise des cookies pour compter les visites et savoir quelles pages plaisent. Tu es d'accord ? <a href="https://policies.google.com/technologies/partner-sites?hl=fr" target="_blank" rel="noopener">En savoir plus</a></p><button type="button" class="bouton">Accepter</button>`;
-  /* Le refus doit rester aussi facile que l'accord (CNIL) : même écran, même taille de texte, bien détaché. Ne pas le réduire ni le griser. */
+  const b = document.createElement("div"); b.className = "bandeau"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "Analytics cookies");
+  b.innerHTML = `<p>Google Analytics uses cookies to count visits and see which pages people like. Is that OK with you? <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener">Learn more</a></p><div class="choix"><button type="button" class="non">Decline</button><button type="button" class="oui">Accept</button></div>`;
+  /* Les deux boutons gardent la même taille et la même police : refuser doit rester aussi facile qu'accepter (CNIL). */
   const [non, oui] = b.querySelectorAll("button");
   non.onclick = () => { garder(false); b.remove(); if (charge) { effacer(); location.reload(); } };
   oui.onclick = () => { garder(true); b.remove(); charger(); };
@@ -31,7 +31,7 @@ function demander() {
 }
 if (/^(GTM|G)-[A-Z0-9]+$/.test(id)) {
   const choix = lire(); if (choix) charger(); else if (choix === null) demander();
-  const g = document.createElement("button"); g.type = "button"; g.className = "gerer"; g.textContent = "Gérer les cookies"; g.onclick = demander;
+  const g = document.createElement("button"); g.type = "button"; g.className = "gerer"; g.textContent = "Manage cookies"; g.onclick = demander;
   (document.querySelector(".mention, .avis") || document.querySelector("main").appendChild(Object.assign(document.createElement("p"), { className: "avis" }))).append(" ", g);
 }
 }

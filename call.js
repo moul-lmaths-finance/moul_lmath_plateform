@@ -10,7 +10,7 @@ const vues = deuxVues(cv, { oeil: [-7.7, 6.4, 13], cible: [-.3, -.8, 0], cadre: 
   for (const S of [40, 80, 120, 160]) s.texte(S, [X(S), Y(0) - .35, Z(0) + .3]);
   for (const m of [6, 12, 18]) s.texte(m, [X(40) - .4, Y(0) - .15, Z(m)]);
   for (const p of [40, 80, 120]) s.texte(p, [X(40) - .4, Y(p), Z(24)]);
-  s.texte("Cours S (DH)", [X(125), Y(0) - 1, Z(0) + .6]); s.texte("Échéance T (mois)", [X(40) + .3, Y(0) - 1, Z(0) + .3]); s.texte("Prix (DH)", [X(40), Y(120) + .4, Z(24)]);
+  s.texte("Stock price S (DH)", [X(125), Y(0) - 1, Z(0) + .6]); s.texte("Maturity T (months)", [X(40) + .3, Y(0) - 1, Z(0) + .3]); s.texte("Price (DH)", [X(40), Y(120) + .4, Z(24)]);
   return { e, prix, nappe, payoff: s.ligne([[0, 0, 0], [1, 0, 0]], "--trace", 4.5), coupe: s.ligne([[0, 0, 0], [1, 0, 0]], "--encre", 3.5), chute: s.ligne([[0, 0, 0], [1, 0, 0]], "--encre", 1.5, { tirets: .12 }), point: s.boule("--encre", .16) };
 });
 vues.auChangement = reglages(({ S, K, sigma, T, taux }) => {
@@ -21,8 +21,8 @@ vues.auChangement = reglages(({ S, K, sigma, T, taux }) => {
     o.coupe.maj(Array.from({ length: 81 }, (_, i) => { const x = 40 + 1.5 * i; return [X(x), Y(prix(x)) + .03, Z(T)]; }));
     o.point.position.set(X(S), Y(prix(S)) + .03, Z(T)); o.chute.maj([[X(S), Y(prix(S)), Z(T)], [X(S), Y(0), Z(T)]]); vues.s.rendre();
   } else {
-    const g = graphe(cv, { x: [40, 160], y: [0, 100], nomX: "Cours de l'action S (DH)", nomY: "Valeur du Call (DH)" });
+    const g = graphe(cv, { x: [40, 160], y: [0, 100], nomX: "Stock price S (DH)", nomY: "Call value (DH)" });
     g.ligne([[40, 0], [K, 0], [160, 160 - K]], "--trace", 2.5, [7, 6]); g.courbe(prix, "--accent", 3.5); g.point(S, prix(S), "--encre", 7);
   }
-  document.getElementById("r").innerHTML = `Prix du Call : <strong>${nombre(prix(S))} DH</strong>, dont ${nombre(payoff(S))} DH de valeur intrinsèque.`;
+  document.getElementById("r").innerHTML = `Call price: <strong>${nombre(prix(S))} DH</strong>, including ${nombre(payoff(S))} DH of intrinsic value.`;
 });

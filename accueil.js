@@ -1,7 +1,7 @@
 /* Construit la page d'accueil à partir de contenu.js */
 const el = (balise, classe, texte) => { const e = document.createElement(balise); if (classe) e.className = classe; if (texte) e.textContent = texte; return e; };
 
-document.title = SITE.nom + " : fiches et simulations";
+document.title = SITE.nom + ": notes and simulations";
 document.querySelectorAll("[data-nom]").forEach(e => e.textContent = SITE.nom);
 document.getElementById("texte-apropos").textContent = SITE.apropos;
 document.getElementById("insta").href = SITE.instagram;
@@ -46,14 +46,14 @@ for (const theme of new Set(SITE.simulations.map(s => s.theme))) {
     if (apercus[s.fichier]) { const c = el("canvas"); c.setAttribute("aria-hidden", "true"); c.dataset.apercu = s.fichier; a.append(c); }
     t.append(el("h3", "", s.titre), el("p", "", s.texte)); a.append(t); liste.append(a);
   }
-  devant.append(el("h2", "", theme), el("p", "intro", liste.children.length > 1 ? "Des simulations à manipuler toi-même." : "Une simulation à manipuler toi-même."), liste); ecran.append(devant); zoneSims.append(ecran);
+  devant.append(el("h2", "", theme), el("p", "intro", liste.children.length > 1 ? "Simulations to play with yourself." : "A simulation to play with yourself."), liste); ecran.append(devant); zoneSims.append(ecran);
 }
 /* Les fiches */
 const zoneFiches = document.getElementById("liste-fiches");
 for (const f of SITE.fiches) {
-  const d = el("div", "fiche"), t = el("div"), b = el("div", "boutons"), lire = el("a", "bouton leger", "Lire"), prendre = el("a", "bouton", "Télécharger");
+  const d = el("div", "fiche"), t = el("div"), b = el("div", "boutons"), lire = el("a", "bouton leger", "Read"), prendre = el("a", "bouton", "Download");
   t.append(el("h3", "", f.titre), el("p", "", f.texte)); lire.href = prendre.href = f.fichier; prendre.download = f.fichier;
-  lire.setAttribute("aria-label", "Lire " + f.titre); prendre.setAttribute("aria-label", "Télécharger " + f.titre); b.append(lire, prendre); d.append(t, b); zoneFiches.append(d);
+  lire.setAttribute("aria-label", "Read " + f.titre); prendre.setAttribute("aria-label", "Download " + f.titre); b.append(lire, prendre); d.append(t, b); zoneFiches.append(d);
 }
-if (!SITE.fiches.length) zoneFiches.append(el("p", "vide", "Bientôt en ligne."));
+if (!SITE.fiches.length) zoneFiches.append(el("p", "vide", "Coming soon."));
 dessinerApercus();

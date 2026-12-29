@@ -78,14 +78,14 @@ function scene3D(hote, { cible = [0, 0, 0], oeil = [0, 5, 12], cadre = 1.6, azim
 }
 
 /* Place une scène 3D au-dessus du graphique 2D, avec deux onglets pour passer de l'une à l'autre */
-function deuxVues(plat, options, construire, noms = ["Vue 3D", "Vue 2D"]) {
-  const hote = document.createElement("div"); hote.className = "scene"; hote.setAttribute("role", "img"); hote.setAttribute("aria-label", plat.getAttribute("aria-label") + ", en 3D");
+function deuxVues(plat, options, construire, noms = ["3D view", "2D view"]) {
+  const hote = document.createElement("div"); hote.className = "scene"; hote.setAttribute("role", "img"); hote.setAttribute("aria-label", plat.getAttribute("aria-label") + ", in 3D");
   plat.before(hote);
   const s = typeof THREE === "undefined" ? null : scene3D(hote, options);
   if (!s) { hote.remove(); return { en3D: false }; }
   const vues = { en3D: true, s, objets: construire(s), auChangement() {} }, barre = document.createElement("div"); barre.className = "filtres vues";
   const choisir = b => { vues.en3D = b; hote.hidden = !b; plat.hidden = b; [...barre.querySelectorAll("button")].forEach((x, i) => x.setAttribute("aria-pressed", (i === 0) === b)); aide.hidden = !b; vues.auChangement(); };
   noms.forEach((n, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => choisir(i === 0); barre.append(b); });
-  const aide = document.createElement("span"); aide.className = "aide"; aide.textContent = "Fais glisser pour tourner"; barre.append(aide);
+  const aide = document.createElement("span"); aide.className = "aide"; aide.textContent = "Drag to rotate"; barre.append(aide);
   hote.before(barre); choisir(true); return vues;
 }

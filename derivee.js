@@ -25,5 +25,5 @@ vues.auChangement = reglages(({ a, h }) => {
     const g = graphe(cv, { x: [-1, 4], y: [-2, 12], nomX: "x", nomY: "f(x)" });
     g.courbe(f, "--trace", 3); g.courbe(x => m * x + b, "--accent", 2.5); g.point(a, f(a), "--encre"); g.point(a + h, f(a + h), "--encre");
   }
-  document.getElementById("r").innerHTML = `Pente de la sécante : <strong>${nombre(m)}</strong>. Dérivée f'(a) = 2a = ${nombre(2 * a)}.`;
+  document.getElementById("r").innerHTML = `Slope of the secant: <strong>${nombre(m)}</strong>. Derivative f'(a) = 2a = ${nombre(2 * a)}.`;
 });
