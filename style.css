@@ -3,7 +3,7 @@
 
 /* ===== PALETTES ===== */
 :root,[data-couleurs=futur]{color-scheme:dark;--fond:#060B26;--carte:#0D1540;--encre:#EAF0FF;--doux:#A3B0DC;--accent:#4DE4DC;--sur:#04122B;--trace:#FFB648;--trait:#2A3672;--maille:#3350F0;--perte:#8F7BFF}
-[data-couleurs=sauge]{color-scheme:light;--fond:#EEDFD9;--carte:#FAF4F1;--encre:#1E2322;--doux:#4A5452;--accent:#7F4322;--sur:#FFF8F4;--trace:#C48766;--trait:#A7BDB8;--maille:#768D87;--perte:#4F6660;--l1:#15191A;--l2:#5E6866;--l3:#8E9896;--l4:#BF5A22;--fonds:#EEDFD9 #C9D7D3 #E9D2C7 #EEDFD9 #C9D7D3 #E9D2C7;--oui:#A7BDB8}
+[data-couleurs=sauge]{color-scheme:light;--fond:#EEDFD9;--carte:#FAF4F1;--encre:#1E2322;--doux:#4A5452;--accent:#7F4322;--sur:#FFF8F4;--trace:#C48766;--trait:#A7BDB8;--maille:#768D87;--perte:#4F6660;--l1:#15191A;--l2:#5E6866;--l3:#8E9896;--l4:#BF5A22;--fonds:#EEDFD9 #C9D7D3 #E9D2C7 #EEDFD9 #C9D7D3 #E9D2C7 #EEDFD9;--oui:#A7BDB8}
 [data-couleurs=terracotta]{color-scheme:light;--fond:#F6F0E7;--carte:#FFFBF5;--encre:#33321A;--doux:#5F6350;--accent:#8A5540;--sur:#FFFFFF;--trace:#6A735C;--trait:#DDD2C2}
 [data-couleurs=zellige]{color-scheme:light;--fond:#EFF5F6;--carte:#FFFFFF;--encre:#10333F;--doux:#48666F;--accent:#0E6675;--sur:#FFFFFF;--trace:#D2603F;--trait:#C9DADD}
 [data-couleurs=nuit]{color-scheme:dark;--fond:#111A2E;--carte:#1A2540;--encre:#F1EDE2;--doux:#AEB6C8;--accent:#E0B95B;--sur:#1A1A1A;--trace:#7FB3D5;--trait:#33405F}
@@ -54,7 +54,7 @@ a{color:var(--accent)}
 .devant .fiche{padding:14px 0}
 .devant .fiche p{font-size:.98rem}
 .mention{color:var(--doux);font-size:.9rem;margin-top:34px}
-.anime .ecran{min-height:78vh;min-height:78svh;display:flex;align-items:center;padding-block:40px}
+.anime .ecran{min-height:78vh;min-height:78svh;display:flex;align-items:center;padding-block:92px 40px}
 .anime .ecran:first-child,.anime .ecran:last-child{min-height:100vh;min-height:100svh;padding-top:84px}
 
 .boutons{display:flex;flex-wrap:wrap;gap:12px}
@@ -163,3 +163,25 @@ footer{border-top:1px solid var(--trait);padding-block:26px;color:var(--doux);fo
 .choix .non{background:transparent;color:var(--encre)}
 .choix .oui{background:var(--oui,#9AD8FF);color:#04122B}
 .gerer{font:inherit;color:var(--accent);background:none;border:0;padding:12px 0;cursor:pointer;text-decoration:underline}
+
+/* ===== Simulations 2D ===== */
+.titre2{font-size:1.6rem;margin:36px 0 14px}
+.detail{color:var(--doux);margin:8px 0 0}
+.panneau canvas.moyen{height:clamp(230px,34vw,300px)}
+.vers-fiche{margin-top:24px}
+.enveloppes{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:420px;margin:8px auto 18px}
+.enveloppes button{aspect-ratio:3/2;border:2px solid var(--accent);color:var(--accent);font:600 1.5rem Oxanium,Figtree,sans-serif;cursor:pointer;padding:22px 0 0;background:linear-gradient(to bottom right,transparent calc(50% - 1px),var(--accent) 50%,transparent calc(50% + 1px)) 0 0/50% 46% no-repeat,linear-gradient(to bottom left,transparent calc(50% - 1px),var(--accent) 50%,transparent calc(50% + 1px)) 100% 0/50% 46% no-repeat,color-mix(in srgb,var(--accent) 9%,var(--carte))}
+.enveloppes button:disabled{cursor:default}
+.enveloppes .choisie{outline:3px solid var(--trace);outline-offset:3px}
+.barre-prix{display:grid;grid-template-columns:92px 1fr 88px;gap:12px;align-items:center;min-height:38px;color:var(--doux)}
+.barre-prix i{height:16px;background:var(--maille);min-width:2px}
+.barre-prix b{text-align:right;color:var(--encre);font-variant-numeric:tabular-nums}
+.barre-prix.actif span{color:var(--encre);font-weight:600}.barre-prix.actif i{background:var(--accent)}
+.panneau .filtres{margin-bottom:12px}
+.panneau #sens{margin-bottom:0}
+.groupe{margin-top:22px}
+.groupe h3{font-size:1.2rem;margin-bottom:4px}
+.devant .groupe .fiche{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:14px;padding:0;min-height:46px;border-top:1px solid color-mix(in srgb,var(--encre) 16%,transparent);border-bottom:0}
+.titre-fiche{color:var(--encre);text-decoration:none;font-weight:600;padding:11px 0;flex:1;text-shadow:0 0 6px var(--fond),0 0 14px var(--fond)}
+.titre-fiche:hover{color:var(--accent)}
+.telecharger{padding:11px 0;font-size:.95rem;font-weight:600;text-shadow:0 0 6px var(--fond),0 0 14px var(--fond)}

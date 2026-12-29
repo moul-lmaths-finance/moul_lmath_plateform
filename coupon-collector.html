@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The token collector | Moul lMathFi</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="contenu.js?v=15"></script>
+<link rel="stylesheet" href="style.css?v=15">
+<script defer src="mathjax.js"></script>
+</head>
+<body>
+<header class="haut"><div class="page"><a data-retour href="index.html#simulations">← All simulations</a><a class="marque" data-accueil href="index.html"><img src="logo.svg" alt="Moul lMathFi" width="94" height="50"></a></div></header>
+<main class="page sim">
+<h1>The token collector</h1>
+<p>Each token is drawn at random. How many do you need to complete the collection?</p>
+<div class="panneau"><canvas id="album" role="img" aria-label="Collection being filled" class="moyen"></canvas><div class="boutons" style="margin-top:14px"><button type="button" class="bouton" id="un">Draw one token</button><button type="button" class="bouton leger" id="tout">Finish the collection</button><button type="button" class="bouton leger" id="vide">Start again</button></div><p class="resultat" id="r" aria-live="polite"></p><div class="reglages"><label>Different tokens to collect <output></output><input type="range" id="n" min="5" max="60" step="1" value="20" data-u="" data-d="0"></label></div></div><h2 class="titre2">And if many people try?</h2><div class="panneau"><canvas id="g" role="img" aria-label="Distribution of the number of tokens needed"></canvas><div class="boutons" style="margin-top:14px"><button type="button" class="bouton" id="mille">Run 1,000 collections</button></div><p id="bilan" class="detail"></p></div>
+<div class="formule"><h2>The formula</h2><p>With \(k\) tokens found, the next one is new with probability \(\frac{n-k}{n}\), so the wait is \(\frac{n}{n-k}\) on average. Add up the waits:</p><p class='eq'>\[ \begin{aligned}E[T]&=n\left(1+\tfrac12+\dots+\tfrac1n\right)\\&\approx n\ln n+0.577\,n\end{aligned} \]</p><p>The last token alone takes \(n\) draws on average.</p><p class="vers-fiche"><a class="bouton leger" href="coupon-collector.pdf">One-page note (PDF)</a></p></div>
+</main>
+<script src="graphe.js?v=15"></script>
+<script src="outils.js?v=15"></script>
+<script src="coupon-collector.js?v=15"></script>
+<script src="stats.js?v=15"></script>
+</body>
+</html>
