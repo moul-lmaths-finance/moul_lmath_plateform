@@ -8,25 +8,25 @@ const SITE = {
 
   nom: "Moul lMathFi",
   instagram: "https://www.instagram.com/moul_lmath",      // colle ici le lien de ta page
-  apropos: "Présente-toi ici en deux ou trois phrases : ton parcours, ce que tu expliques dans tes reels et pour qui.",
+  apropos: "On Moul lMathFi, I explain maths and finance in Darija through short, visual reels. Here you will find the full working in PDF notes, and simulations you can play with yourself. It is for students and for anyone curious who wants to understand, not just memorise.",
 
   // Statistiques de visite Google ("GTM-..." ou "G-..."). Mets "" pour les couper.
   statistiques: "GTM-585JVGJC",
 
   // Une ligne par PDF. Dépose le fichier à côté des autres, sans dossier.
   fiches: [
-    { titre: "La dérivée", theme: "Analyse", texte: "Du taux de variation à la tangente, avec le calcul complet pour x².", fichier: "derivee.pdf" },
-    { titre: "Monty Hall", theme: "Probabilités", texte: "Pourquoi changer de porte fait gagner deux fois sur trois.", fichier: "monty-hall.pdf" },
-    { titre: "Le Call et Black-Scholes", theme: "Finance", texte: "Le payoff, la formule et un exemple chiffré en DH.", fichier: "call-black-scholes.pdf" },
+    { titre: "The derivative", theme: "Calculus", texte: "From the rate of change to the tangent, with the full working for x².", fichier: "derivee.pdf" },
+    { titre: "Monty Hall", theme: "Probability", texte: "Why switching doors wins two times out of three.", fichier: "monty-hall.pdf" },
+    { titre: "Calls and Black-Scholes", theme: "Finance", texte: "The payoff, the formula and a worked example in DH.", fichier: "call-black-scholes.pdf" },
   ],
 
   // Une ligne par simulation. Dépose le fichier à côté des autres, sans dossier.
   simulations: [
-    { titre: "La sécante devient tangente", theme: "Analyse", texte: "Rapproche les deux points et regarde la pente.", fichier: "derivee.html" },
-    { titre: "Les trois portes", theme: "Probabilités", texte: "Joue, puis lance 1 000 parties d'un coup.", fichier: "monty-hall.html" },
-    { titre: "Le paradoxe des anniversaires", theme: "Probabilités", texte: "Combien de personnes pour une date commune ?", fichier: "anniversaires.html" },
-    { titre: "Trajectoires d'un cours de Bourse", theme: "Finance", texte: "Règle μ et σ d'un mouvement brownien géométrique.", fichier: "bourse.html" },
-    { titre: "Le prix d'un Call", theme: "Finance", texte: "Fais varier les cinq ingrédients de Black-Scholes.", fichier: "call.html" },
+    { titre: "The secant becomes a tangent", theme: "Calculus", texte: "Bring the two points together and watch the slope.", fichier: "derivee.html" },
+    { titre: "The three doors", theme: "Probability", texte: "Play, then run 1,000 games at once.", fichier: "monty-hall.html" },
+    { titre: "The birthday paradox", theme: "Probability", texte: "How many people until two share a birthday?", fichier: "anniversaires.html" },
+    { titre: "Stock price paths", theme: "Finance", texte: "Adjust μ and σ in a geometric Brownian motion.", fichier: "bourse.html" },
+    { titre: "The price of a call", theme: "Finance", texte: "Change the five ingredients of Black-Scholes.", fichier: "call.html" },
   ],
 };
 

@@ -1,28 +1,28 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La sécante devient tangente | Moul lMathFi</title>
+<title>The secant becomes a tangent | Moul lMathFi</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="contenu.js?v=11"></script>
-<link rel="stylesheet" href="style.css?v=11">
+<script src="contenu.js?v=12"></script>
+<link rel="stylesheet" href="style.css?v=12">
 <script defer src="mathjax.js"></script>
 </head>
 <body>
-<header class="haut"><div class="page"><a data-retour href="index.html#simulations">← Toutes les simulations</a><a class="marque" data-accueil href="index.html"><img src="logo.svg" alt="Moul lMathFi" width="94" height="50"></a></div></header>
+<header class="haut"><div class="page"><a data-retour href="index.html#simulations">← All simulations</a><a class="marque" data-accueil href="index.html"><img src="logo.svg" alt="Moul lMathFi" width="94" height="50"></a></div></header>
 <main class="page sim">
-<h1>La sécante devient tangente</h1>
-<p>Fais tendre h vers 0 : la droite qui passe par les deux points se colle à la courbe de f(x) = x².</p>
-<div class="panneau"><canvas id="g" role="img" aria-label="Courbe de x² et sa sécante"></canvas><div class="legende"><span><i style="background:var(--trace)"></i>f(x) = x²</span><span><i style="background:var(--accent)"></i>Sécante</span></div><div class="reglages"><label>Point a <output></output><input type="range" id="a" min="0" max="2" step="0.1" value="1" data-u="" data-d="1"></label><label>Écart h <output></output><input type="range" id="h" min="0.01" max="1.5" step="0.01" value="1.2" data-u="" data-d="2"></label></div><p class="resultat" id="r" aria-live="polite"></p></div>
-<div class="formule"><h2>La formule</h2><p>La pente de la sécante est le taux de variation :</p><p class='eq'>\[ \frac{(a+h)^2-a^2}{h}=2a+h \]</p><p>Quand \(h\) tend vers 0, il reste \(f'(a)=2a\) : c'est la pente de la tangente.</p></div>
+<h1>The secant becomes a tangent</h1>
+<p>Let h go to 0: the line through the two points settles onto the curve f(x) = x².</p>
+<div class="panneau"><canvas id="g" role="img" aria-label="Graph of x² and its secant line"></canvas><div class="legende"><span><i style="background:var(--trace)"></i>f(x) = x²</span><span><i style="background:var(--accent)"></i>Secant</span></div><div class="reglages"><label>Point a <output></output><input type="range" id="a" min="0" max="2" step="0.1" value="1" data-u="" data-d="1"></label><label>Gap h <output></output><input type="range" id="h" min="0.01" max="1.5" step="0.01" value="1.2" data-u="" data-d="2"></label></div><p class="resultat" id="r" aria-live="polite"></p></div>
+<div class="formule"><h2>The formula</h2><p>The slope of the secant is the rate of change:</p><p class='eq'>\[ \frac{(a+h)^2-a^2}{h}=2a+h \]</p><p>As \(h\) goes to 0, we are left with \(f'(a)=2a\), the slope of the tangent.</p></div>
 
 </main>
-<script src="graphe.js?v=11"></script>
-<script src="three.js?v=11"></script>
-<script src="scene3d.js?v=11"></script>
-<script src="derivee.js?v=11"></script>
-<script src="stats.js?v=11"></script>
+<script src="graphe.js?v=12"></script>
+<script src="three.js?v=12"></script>
+<script src="scene3d.js?v=12"></script>
+<script src="derivee.js?v=12"></script>
+<script src="stats.js?v=12"></script>
 </body>
 </html>
