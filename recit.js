@@ -8,10 +8,12 @@ if (!rendu) toile.remove();
 else {
   document.documentElement.classList.add("anime");
   const C = n => new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue(n).trim()), sombre = getComputedStyle(document.documentElement).colorScheme.includes("dark");
+  const lu = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), L = (n, repli) => lu("--l" + n) ? C("--l" + n).convertLinearToSRGB() : C(repli);   // couleurs des lignes : --l1 à --l4 si la palette les donne
+  const fonds = lu("--fonds").split(/\s+/).filter(Boolean).map(c => new THREE.Color(c)), teinteFond = new THREE.Color(); let dernierFond = "";   // un fond par écran, en fondu
   const LIGNES = 110, POINTS = 260, FORMES = 8, pos = new Float32Array(LIGNES * POINTS * 3), idx = [];
   for (let k = 0; k < LIGNES; k++) for (let i = 0; i < POINTS; i++) { pos.set([i / (POINTS - 1), k / (LIGNES - 1), (k * .61803) % 1], (k * POINTS + i) * 3); if (i) idx.push(k * POINTS + i - 1, k * POINTS + i); }
   const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setIndex(idx);
-  const u = { T: { value: 0 }, S: { value: 0 }, large: { value: 1 }, voile: { value: 1 }, loin: { value: 12 }, titre: { value: 0 }, gain: { value: 1 }, cA: { value: C("--accent") }, cB: { value: C("--maille") }, cC: { value: C("--perte") }, cD: { value: C("--trace") } };
+  const u = { T: { value: 0 }, S: { value: 0 }, large: { value: 1 }, voile: { value: 1 }, loin: { value: 12 }, titre: { value: 0 }, gain: { value: 1 }, cA: { value: L(1, "--accent") }, cB: { value: L(2, "--maille") }, cC: { value: L(3, "--perte") }, cD: { value: L(4, "--trace") } };
   const mat = new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, depthTest: false, blending: sombre ? THREE.AdditiveBlending : THREE.NormalBlending,
     vertexShader: `
 uniform float T, S, large, loin, titre, gain; uniform vec3 cA, cB, cC, cD; varying vec3 teinte; varying float opa;
@@ -52,7 +54,7 @@ void main() {
   let W = 0, H = 0, etroit = false, recul = 1, s = 0, s1 = 0, t0 = 0, temps = 20, mx = 0, my = 0, cx = 0, cy = 0;
   function tailler() {
     W = innerWidth; H = toile.clientHeight; etroit = W < 760; rendu.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); rendu.setSize(W, H, false);
-    u.large.value = etroit ? .62 : 1; u.gain.value = (etroit ? 1.25 : 1) * (rendu.getPixelRatio() > 1 ? 1.45 : 1) * (sombre ? 1 : 1.6); cam.aspect = W / H; recul = etroit ? Math.max(1, .92 / cam.aspect) : Math.max(1, 1.6 / cam.aspect);
+    u.large.value = etroit ? .62 : 1; u.gain.value = (etroit ? 1.25 : 1) * (rendu.getPixelRatio() > 1 ? 1.45 : 1) * (sombre ? 1 : 1.25); cam.aspect = W / H; recul = etroit ? Math.max(1, .92 / cam.aspect) : Math.max(1, 1.6 / cam.aspect);
   }
   addEventListener("resize", tailler); tailler();
   if (!calme) addEventListener("pointermove", e => { if (e.pointerType === "mouse") { mx = e.clientX / W - .5; my = e.clientY / H - .5; } });
@@ -68,7 +70,8 @@ void main() {
     const r = .1 * Math.sin(temps * .13) + cx * .22, c = Math.cos(r), z = Math.sin(r);
     cam.position.set((p[0] * c + p[2] * z) * recul, (p[1] + cy * 1.2) * recul, (p[2] * c - p[0] * z) * recul); cam.lookAt(0, 0, 0); u.loin.value = cam.position.length();
     cam.setViewOffset(W, H, etroit ? 0 : -W * .22, etroit ? H * .26 : 0, W, H);
-    u.titre.value = etroit ? 0 : 1; u.S.value = f; u.T.value = temps; rendu.render(scene, cam);
+    u.titre.value = etroit ? 0 : 1; u.S.value = f;
+    if (fonds.length) { const g = Math.min(fonds.length - 1, s), n = Math.floor(g), c = "#" + teinteFond.copy(fonds[n]).lerp(fonds[Math.min(fonds.length - 1, n + 1)], g - n).getHexString(); if (c !== dernierFond) document.documentElement.style.setProperty("--fond", dernierFond = c); } u.T.value = temps; rendu.render(scene, cam);
   }
   (function boucle(t) {
     requestAnimationFrame(boucle); const dt = Math.min(.05, (t - t0) / 1000) || 0, k = 1 - Math.exp(-dt * 9), but = lire(); t0 = t;
