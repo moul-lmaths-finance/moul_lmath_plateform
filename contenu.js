@@ -3,12 +3,11 @@
 
 const SITE = {
 
-  // Couleurs : "futur", "nuit", "zellige", "terracotta" ou "emeraude"
-  couleurs: "futur",
+  // Couleurs : "sauge", "futur", "nuit", "zellige", "terracotta" ou "emeraude"
+  couleurs: "sauge",
 
   nom: "Moul lMathFi",
   instagram: "https://www.instagram.com/moul_lmath",      // colle ici le lien de ta page
-  email: "",      // adresse de contact affichée sur la page legal.html ; vide = lien vers Instagram
   apropos: "On Moul lMathFi, I explain maths and finance in Darija through short, visual reels. Here you will find the full working in PDF notes, and simulations you can play with yourself. It is for students and for anyone curious who wants to understand, not just memorise.",
 
   // Statistiques de visite Google ("GTM-..." ou "G-..."). Mets "" pour les couper.

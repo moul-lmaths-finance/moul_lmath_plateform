@@ -22,7 +22,7 @@ function effacer() {                                                     // retr
 function demander() {
   document.querySelector(".bandeau")?.remove();
   const b = document.createElement("div"); b.className = "bandeau"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "Analytics cookies");
-  b.innerHTML = `<p>Google Analytics uses cookies to count visits and see which pages people like. Is that OK with you? <a href="legal.html#cookies">Learn more</a></p><div class="choix"><button type="button" class="non">Decline</button><button type="button" class="oui">Accept</button></div>`;
+  b.innerHTML = `<p>Google Analytics uses cookies to count visits and see which pages people like. Is that OK with you? <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener">Learn more</a></p><div class="choix"><button type="button" class="non">Decline</button><button type="button" class="oui">Accept</button></div>`;
   /* Les deux boutons gardent la même taille et la même police : refuser doit rester aussi facile qu'accepter (CNIL). */
   const [non, oui] = b.querySelectorAll("button");
   non.onclick = () => { garder(false); b.remove(); if (charge) { effacer(); location.reload(); } };
