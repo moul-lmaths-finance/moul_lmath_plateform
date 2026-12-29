@@ -23,6 +23,9 @@ function graphe(cv, { x: [x0, x1], y: [y0, y1], nomX = "", nomY = "", formatY = 
   const g = {
     ligne(pts, coul, ep = 2, tirets = [], alpha = 1) { dedans(() => { c.globalAlpha = alpha; c.strokeStyle = couleur(coul); c.lineWidth = ep; c.lineJoin = c.lineCap = "round"; c.setLineDash(tirets); c.beginPath(); for (const p of pts) c.lineTo(X(p[0]), Y(p[1])); if (ep >= 2.5) { c.globalAlpha = alpha * .16; c.lineWidth = ep * 4; c.stroke(); c.globalAlpha = alpha; c.lineWidth = ep; } c.stroke(); }); },
     courbe(f, coul, ep, tirets) { g.ligne(Array.from({ length: 241 }, (_, i) => { const v = x0 + (x1 - x0) * i / 240; return [v, f(v)]; }), coul, ep, tirets); },
+    barre(a, b, y, coul, alpha = 1) { dedans(() => { c.globalAlpha = alpha; c.fillStyle = couleur(coul); c.fillRect(X(a), Y(y), Math.max(1, X(b) - X(a) - 1), Y(Math.max(0, y0)) - Y(y)); }); },
+    aire(haut, bas, coul, alpha = .2) { dedans(() => { c.globalAlpha = alpha; c.fillStyle = couleur(coul); c.beginPath(); for (const p of haut) c.lineTo(X(p[0]), Y(p[1])); for (const p of [...bas].reverse()) c.lineTo(X(p[0]), Y(p[1])); c.fill(); }); },
+    texte(a, b, t, coul = "--encre", cote = "left") { c.save(); c.font = "600 13px Figtree, sans-serif"; c.fillStyle = couleur(coul); c.textAlign = cote; c.textBaseline = "bottom"; c.fillText(t, X(a) + (cote === "left" ? 6 : cote === "right" ? -6 : 0), Y(b) - 4); c.restore(); },
     point(a, b, coul, r = 6) { c.fillStyle = couleur(coul); c.globalAlpha = .2; c.beginPath(); c.arc(X(a), Y(b), r * 2.2, 0, 7); c.fill(); c.globalAlpha = 1; c.beginPath(); c.arc(X(a), Y(b), r, 0, 7); c.fill(); }
   };
   return g;

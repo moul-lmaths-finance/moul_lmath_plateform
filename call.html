@@ -6,8 +6,8 @@
 <title>The price of a call | Moul lMathFi</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="contenu.js?v=14"></script>
-<link rel="stylesheet" href="style.css?v=14">
+<script src="contenu.js?v=15"></script>
+<link rel="stylesheet" href="style.css?v=15">
 <script defer src="mathjax.js"></script>
 </head>
 <body>
@@ -16,13 +16,13 @@
 <h1>The price of a call</h1>
 <p>A European call gives you the right to buy the stock at price K at maturity. What is that right worth today?</p>
 <div class="panneau"><canvas id="g" role="img" aria-label="Call price against the stock price"></canvas><div class="legende"><span><i style="background:var(--accent)"></i>Black-Scholes price</span><span><i style="background:var(--trace)"></i>Payoff at maturity</span></div><div class="reglages"><label>Stock price S <output></output><input type="range" id="S" min="40" max="160" step="1" value="100" data-u=" DH" data-d="0"></label><label>Strike K <output></output><input type="range" id="K" min="60" max="140" step="1" value="100" data-u=" DH" data-d="0"></label><label>Volatility σ <output></output><input type="range" id="sigma" min="5" max="80" step="1" value="20" data-u="%" data-d="0"></label><label>Maturity T <output></output><input type="range" id="T" min="1" max="24" step="1" value="12" data-u=" months" data-d="0"></label><label>Risk-free rate r <output></output><input type="range" id="taux" min="0" max="10" step="0.5" value="3" data-u="%" data-d="1"></label></div><p class="resultat" id="r" aria-live="polite"></p></div>
-<div class="formule"><h2>The formula</h2><p class='eq'>\[ C=S\,N(d_1)-K e^{-rT}N(d_2) \]</p><p class='eq'>\[ d_1=\frac{\ln(S/K)+\left(r+\frac{\sigma^2}{2}\right)T}{\sigma\sqrt{T}} \]</p><p class='eq'>\[ d_2=d_1-\sigma\sqrt{T} \]</p><p>The drift \(\mu\) does not appear: we replicate the option instead of predicting the price. The stock pays no dividend in this model.</p></div>
+<div class="formule"><h2>The formula</h2><p class='eq'>\[ C=S\,N(d_1)-K e^{-rT}N(d_2) \]</p><p class='eq'>\[ d_1=\frac{\ln(S/K)+\left(r+\frac{\sigma^2}{2}\right)T}{\sigma\sqrt{T}} \]</p><p class='eq'>\[ d_2=d_1-\sigma\sqrt{T} \]</p><p>The drift \(\mu\) does not appear: we replicate the option instead of predicting the price. The stock pays no dividend in this model.</p><p class="vers-fiche"><a class="bouton leger" href="call-black-scholes.pdf">One-page note (PDF)</a></p></div>
 <p class="avis">Educational content, simplified model. This is not investment advice. Investing carries a risk of capital loss.</p>
 </main>
-<script src="graphe.js?v=14"></script>
-<script src="three.js?v=14"></script>
-<script src="scene3d.js?v=14"></script>
-<script src="call.js?v=14"></script>
-<script src="stats.js?v=14"></script>
+<script src="graphe.js?v=15"></script>
+<script src="three.js?v=15"></script>
+<script src="scene3d.js?v=15"></script>
+<script src="call.js?v=15"></script>
+<script src="stats.js?v=15"></script>
 </body>
 </html>

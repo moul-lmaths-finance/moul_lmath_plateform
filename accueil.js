@@ -8,6 +8,39 @@ document.getElementById("insta").href = SITE.instagram;
 
 /* Petit dessin en haut de chaque carte. Une simulation sans dessin ici s'affiche simplement sans image. */
 const apercus = {
+  "medical-test.html"(cv) {
+    const g = graphe(cv, { x: [0, 12], y: [0, 8], nu: true }); for (let i = 0; i < 96; i++) g.point(i % 12 + .5, Math.floor(i / 12) + .5, [17, 70].includes(i) ? "--accent" : [5, 31, 44, 58, 83, 90].includes(i) ? "--trace" : "--trait", 2.4);
+  },
+  "two-envelopes.html"(cv) {
+    const g = graphe(cv, { x: [0, 10], y: [0, 6], nu: true }); [[.6, "--trace"], [5.4, "--accent"]].forEach(([x, c]) => { g.ligne([[x, 1.2], [x, 4.8], [x + 4, 4.8], [x + 4, 1.2], [x, 1.2]], c, 2.4); g.ligne([[x, 4.8], [x + 2, 2.9], [x + 4, 4.8]], c, 2.4); });
+  },
+  "coupon-collector.html"(cv) {
+    const g = graphe(cv, { x: [0, 6], y: [0, 4], nu: true }); for (let i = 0; i < 24; i++) { const x = i % 6, y = Math.floor(i / 6), v = ![3, 10, 17, 20].includes(i); g.aire([[x + .1, y + .9], [x + .88, y + .9]], [[x + .1, y + .12], [x + .88, y + .12]], v ? i % 5 ? "--accent" : "--trace" : "--trait", v ? .9 : .4); }
+  },
+  "stop-at-a-girl.html"(cv) {
+    const g = graphe(cv, { x: [0, 5], y: [0, 4], nu: true }); [2, 0, 1, 3].forEach((b, i) => { for (let k = 0; k <= b; k++) if (k === b) g.point(k + .6, 3.5 - i, "--trace", 5); else g.aire([[k + .38, 3.78 - i], [k + .82, 3.78 - i]], [[k + .38, 3.22 - i], [k + .82, 3.22 - i]], "--maille", 1); });
+  },
+  "random-walk-gbm.html"(cv) {
+    const g = graphe(cv, { x: [0, 30], y: [-5.5, 7.5], nu: true }), p = "111001101011110100011101101110"; let y = 0; g.ligne([[0, 0], ...[...p].map((c, i) => [i + 1, y += c === "1" ? 1 : -1])].map(([a, b]) => [a, b * .8]), "--accent", 2.5); y = 0; g.ligne([[0, 0], ...[...p].reverse().map((c, i) => [i + 1, y += (i * 7) % 3 ? -.9 : 1.3])], "--trace", 1.5);
+  },
+  "monte-carlo.html"(cv) {
+    const g = graphe(cv, { x: [0, 60], y: [-1.6, 1.6], nu: true }), x = Array.from({ length: 60 }, (_, i) => i + 1); g.aire(x.map(k => [k, 1.9 / Math.sqrt(k)]), x.map(k => [k, -1.9 / Math.sqrt(k)]), "--maille", .3); g.ligne([[0, 0], [60, 0]], "--accent", 2, [6, 5]); g.ligne(x.map(k => [k, 1.5 * Math.sin(k * 1.7) / Math.sqrt(k) * Math.cos(k * .23)]), "--trace", 2.5);
+  },
+  "long-term-clt.html"(cv) {
+    const g = graphe(cv, { x: [-3.2, 3.2], y: [0, 1.1], nu: true }), f = x => Math.exp(-x * x / 2); for (let i = -7; i <= 7; i++) g.barre(i * .42 - .21, i * .42 + .21, f(i * .42), i < -2 ? "--perte" : "--trace", .85); g.courbe(f, "--accent", 2.6);
+  },
+  "plus-minus-ten.html"(cv) {
+    const g = graphe(cv, { x: [0, 40], y: [0, 125], nu: true }); let s = 100; g.ligne([[0, 100], [40, 100]], "--trait", 1.5, [5, 5]); g.ligne([[0, 100], ...Array.from({ length: 40 }, (_, i) => [i + 1, s *= i % 2 ? .82 : 1.18])], "--trace", 2);
+  },
+  "ponzi.html"(cv) {
+    const g = graphe(cv, { x: [0, 10], y: [0, 7], nu: true }); for (let l = 0; l < 4; l++) for (let k = 0; k <= l * 2; k++) g.point(5 + (k - l) * 1.25, 6.2 - l * 1.7, l ? l === 3 ? "--trait" : "--trace" : "--accent", l ? 4 : 5.5);
+  },
+  "options.html"(cv) {
+    const g = graphe(cv, { x: [0, 10], y: [-.6, 5], nu: true }); g.ligne([[0, 4.4], [5, 0], [10, 0]], "--trace", 3); g.ligne([[0, .12], [5, .12], [10, 4.5]], "--accent", 3);
+  },
+  "hedging.html"(cv) {
+    const g = graphe(cv, { x: [0, 10], y: [-1.6, 2], nu: true }), f = x => Math.sin(x * .9) * .8 + .25 * Math.sin(x * 3.1) + .1 * x - .5; g.courbe(f, "--trace", 6); g.ligne(Array.from({ length: 14 }, (_, i) => [i * 10 / 13, f(i * 10 / 13)]), "--accent", 2);
+  },
   "derivee.html"(cv) {
     const g = graphe(cv, { x: [-2.6, 4], y: [-1.6, 7], nu: true }), f = x => x * x;
     for (const h of [1.5, 1, .5]) g.courbe(x => 1 + (2 + h) * (x - 1), "--trait", 1.5);
@@ -48,12 +81,14 @@ for (const theme of new Set(SITE.simulations.map(s => s.theme))) {
   }
   devant.append(el("h2", "", theme), el("p", "intro", liste.children.length > 1 ? "Simulations to play with yourself." : "A simulation to play with yourself."), liste); ecran.append(devant); zoneSims.append(ecran);
 }
-/* Les fiches */
+/* Les fiches, regroupées par thème : le titre ouvre le PDF, le bouton le télécharge */
 const zoneFiches = document.getElementById("liste-fiches");
-for (const f of SITE.fiches) {
-  const d = el("div", "fiche"), t = el("div"), b = el("div", "boutons"), lire = el("a", "bouton leger", "Read"), prendre = el("a", "bouton", "Download");
-  t.append(el("h3", "", f.titre), el("p", "", f.texte)); lire.href = prendre.href = f.fichier; prendre.download = f.fichier;
-  lire.setAttribute("aria-label", "Read " + f.titre); prendre.setAttribute("aria-label", "Download " + f.titre); b.append(lire, prendre); d.append(t, b); zoneFiches.append(d);
+for (const theme of new Set(SITE.fiches.map(f => f.theme))) {
+  const bloc = el("div", "groupe"); bloc.append(el("h3", "", theme));
+  for (const f of SITE.fiches.filter(f => f.theme === theme)) {
+    const d = el("div", "fiche"), lire = el("a", "titre-fiche", f.titre), prendre = el("a", "telecharger", "Download"); lire.href = prendre.href = f.fichier; prendre.download = f.fichier; prendre.setAttribute("aria-label", "Download " + f.titre); d.append(lire, prendre); bloc.append(d);
+  }
+  zoneFiches.append(bloc);
 }
 if (!SITE.fiches.length) zoneFiches.append(el("p", "vide", "Coming soon."));
 dessinerApercus();
