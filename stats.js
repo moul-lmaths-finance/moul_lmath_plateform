@@ -22,7 +22,8 @@ function effacer() {                                                     // retr
 function demander() {
   document.querySelector(".bandeau")?.remove();
   const b = document.createElement("div"); b.className = "bandeau"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "Cookies de statistiques");
-  b.innerHTML = `<p>Google Analytics utilise des cookies pour compter les visites et savoir quelles pages plaisent. Tu es d'accord ? <a href="https://policies.google.com/technologies/partner-sites?hl=fr" target="_blank" rel="noopener">En savoir plus</a></p><div class="boutons"><button type="button" class="bouton">Refuser</button><button type="button" class="bouton">Accepter</button></div>`;
+  b.innerHTML = `<button type="button" class="sans">Continuer sans accepter</button><p>Google Analytics utilise des cookies pour compter les visites et savoir quelles pages plaisent. Tu es d'accord ? <a href="https://policies.google.com/technologies/partner-sites?hl=fr" target="_blank" rel="noopener">En savoir plus</a></p><button type="button" class="bouton">Accepter</button>`;
+  /* Le refus doit rester aussi facile que l'accord (CNIL) : même écran, même taille de texte, bien détaché. Ne pas le réduire ni le griser. */
   const [non, oui] = b.querySelectorAll("button");
   non.onclick = () => { garder(false); b.remove(); if (charge) { effacer(); location.reload(); } };
   oui.onclick = () => { garder(true); b.remove(); charger(); };
