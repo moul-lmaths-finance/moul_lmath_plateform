@@ -6,22 +6,22 @@
 <title>Options: types and prices | Moul lMathFi</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="contenu.js?v=15"></script>
-<link rel="stylesheet" href="style.css?v=15">
+<script src="contenu.js?v=16"></script>
+<link rel="stylesheet" href="style.css?v=16">
 <script defer src="mathjax.js"></script>
 </head>
 <body>
 <header class="haut"><div class="page"><a data-retour href="index.html#simulations">← All simulations</a><a class="marque" data-accueil href="index.html"><img src="logo.svg" alt="Moul lMathFi" width="94" height="50"></a></div></header>
 <main class="page sim">
-<h1>Options: types and prices</h1>
+<h1><span class="darija" dir="rtl" lang="ary">شنو هي les options وشحال كتسوى؟</span><small>Options: types and prices</small></h1>
 <p>An option is a right, not an obligation. The type decides which price counts, and what the right is worth.</p>
 <div class="panneau"><div id="sens"></div><div id="style" style="margin-top:6px"></div><canvas id="g" role="img" aria-label="Path of the stock and payoff rule"></canvas><p class="resultat" id="r" aria-live="polite"></p><div class="boutons" style="margin-top:14px"><button type="button" class="bouton" id="tirer">New path</button></div></div><h2 class="titre2">What each type is worth today</h2><div class="panneau"><div id="prix"></div><div class="reglages"><label>Stock price S <output></output><input type="range" id="S" min="60" max="140" step="1" value="100" data-u=" DH" data-d="0"></label><label>Strike K <output></output><input type="range" id="K" min="60" max="140" step="1" value="100" data-u=" DH" data-d="0"></label><label>Volatility σ <output></output><input type="range" id="sigma" min="5" max="60" step="1" value="20" data-u="%" data-d="0"></label><label>Maturity T <output></output><input type="range" id="T" min="1" max="24" step="1" value="12" data-u=" months" data-d="0"></label><label>Risk-free rate r <output></output><input type="range" id="taux" min="0" max="10" step="0.5" value="3" data-u="%" data-d="1"></label></div></div>
 <div class="formule"><h2>The formula</h2><p class='eq'>\[ \begin{aligned}\text{call}&:\ \max(S-K,0)\\ \text{put}&:\ \max(K-S,0)\end{aligned} \]</p><p class='eq'>\[ \text{price}=e^{-rT}\,E^{\mathbb Q}[\text{payoff}] \]</p><p>European: Black-Scholes. American: binomial tree. Asian and barrier: Monte Carlo on 52 dates. The barrier option is cancelled if the price touches a level 30% above (call) or below (put) the higher or lower of \(S\) and \(K\). The stock pays no dividend, so the American call is worth the same as the European one.</p><p class="vers-fiche"><a class="bouton leger" href="options.pdf">One-page note (PDF)</a></p></div>
 <p class="avis">Educational content, simplified model. This is not investment advice. Investing carries a risk of capital loss.</p>
 </main>
-<script src="graphe.js?v=15"></script>
-<script src="outils.js?v=15"></script>
-<script src="options.js?v=15"></script>
-<script src="stats.js?v=15"></script>
+<script src="graphe.js?v=16"></script>
+<script src="outils.js?v=16"></script>
+<script src="options.js?v=16"></script>
+<script src="stats.js?v=16"></script>
 </body>
 </html>

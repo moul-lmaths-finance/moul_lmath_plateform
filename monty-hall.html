@@ -6,22 +6,22 @@
 <title>The three doors | Moul lMathFi</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="contenu.js?v=15"></script>
-<link rel="stylesheet" href="style.css?v=15">
+<script src="contenu.js?v=16"></script>
+<link rel="stylesheet" href="style.css?v=16">
 <script defer src="mathjax.js"></script>
 </head>
 <body>
 <header class="haut"><div class="page"><a data-retour href="index.html#simulations">← All simulations</a><a class="marque" data-accueil href="index.html"><img src="logo.svg" alt="Moul lMathFi" width="94" height="50"></a></div></header>
 <main class="page sim">
-<h1>The three doors</h1>
+<h1><span class="darija" dir="rtl" lang="ary">تلاتة ديال البيبان: تبدل ولا تبقى؟</span><small>The three doors</small></h1>
 <p>One car, two goats. After you choose, the host opens a losing door. Should you switch?</p>
 <div class="panneau"><div class="scene" id="scene" role="img" aria-label="Three doors in 3D"></div><div class="centre"><div class="portes" id="portes"><button type="button">1</button><button type="button">2</button><button type="button">3</button></div><p id="dit" aria-live="polite"></p><div class="boutons" id="decision" hidden><button type="button" class="bouton" id="changer">Switch</button><button type="button" class="bouton leger" id="garder">Stay</button></div><div class="boutons"><button type="button" class="bouton" id="encore" hidden>Play again</button></div></div></div><h2 style="font-size:1.6rem;margin:36px 0 14px">What about many games?</h2><div class="panneau"><canvas id="g" role="img" aria-label="Win rate for each strategy"></canvas><div class="legende"><span><i style="background:var(--accent)"></i>Switching</span><span><i style="background:var(--trace)"></i>Staying</span></div><p class="resultat" id="r" aria-live="polite"></p><div class="boutons" style="margin-top:14px"><button type="button" class="bouton" id="cent">Play 100 games</button><button type="button" class="bouton" id="mille">Play 1,000 games</button><button type="button" class="bouton leger" id="zero">Clear</button></div></div>
 <div class="formule"><h2>The formula</h2><p>Your first choice is right one time out of three. In the other two cases, the host has only one losing door to open, and the remaining door hides the car:</p><p class='eq'>\[ \begin{aligned}&P(\text{win by switching})\\&=P(\text{first choice wrong})=\tfrac{2}{3}\end{aligned} \]</p><p class="vers-fiche"><a class="bouton leger" href="monty-hall.pdf">One-page note (PDF)</a></p></div>
 </main>
-<script src="graphe.js?v=15"></script>
-<script src="three.js?v=15"></script>
-<script src="scene3d.js?v=15"></script>
-<script src="monty-hall.js?v=15"></script>
-<script src="stats.js?v=15"></script>
+<script src="graphe.js?v=16"></script>
+<script src="three.js?v=16"></script>
+<script src="scene3d.js?v=16"></script>
+<script src="monty-hall.js?v=16"></script>
+<script src="stats.js?v=16"></script>
 </body>
 </html>

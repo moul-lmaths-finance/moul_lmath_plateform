@@ -6,22 +6,22 @@
 <title>Black-Scholes-Merton: replicate, do not predict | Moul lMathFi</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="contenu.js?v=15"></script>
-<link rel="stylesheet" href="style.css?v=15">
+<script src="contenu.js?v=16"></script>
+<link rel="stylesheet" href="style.css?v=16">
 <script defer src="mathjax.js"></script>
 </head>
 <body>
 <header class="haut"><div class="page"><a data-retour href="index.html#simulations">← All simulations</a><a class="marque" data-accueil href="index.html"><img src="logo.svg" alt="Moul lMathFi" width="94" height="50"></a></div></header>
 <main class="page sim">
-<h1>Black-Scholes-Merton: replicate, do not predict</h1>
+<h1><span class="darija" dir="rtl" lang="ary">Black-Scholes-Merton: بلا ما تتوقع الثمن</span><small>Black-Scholes-Merton: replicate, do not predict</small></h1>
 <p>Sell a call, then hold Δ shares and adjust. The portfolio follows the option, wherever the price goes.</p>
 <div class="panneau"><canvas id="g" role="img" aria-label="Option and replicating portfolio"></canvas><div class="legende"><span><i style="background:var(--trace)"></i>Option</span><span><i style="background:var(--accent)"></i>Shares + cash</span></div><p class="resultat" id="r" aria-live="polite"></p><div class="reglages"><label>Rebalancing <output></output><input type="range" id="f" min="0" max="5" step="1" value="3" data-u="" data-d="0"></label><label>Drift μ <output></output><input type="range" id="mu" min="-30" max="30" step="1" value="8" data-u="%" data-d="0"></label><label>Volatility σ <output></output><input type="range" id="sigma" min="5" max="60" step="1" value="20" data-u="%" data-d="0"></label><label>Strike K <output></output><input type="range" id="K" min="70" max="130" step="1" value="100" data-u=" DH" data-d="0"></label></div><div class="boutons" style="margin-top:14px"><button type="button" class="bouton" id="tirer">New scenarios</button></div></div><h2 class="titre2">How well does it work?</h2><div class="panneau"><canvas id="h" role="img" aria-label="Distribution of the replication gap"></canvas><p id="detail" class="detail"></p></div>
 <div class="formule"><h2>The formula</h2><p class='eq'>\[ \Delta=\frac{\partial C}{\partial S}=N(d_1) \]</p><p class='eq'>\[ \frac{\partial C}{\partial t}+\frac12\sigma^2S^2\frac{\partial^2C}{\partial S^2}+rS\frac{\partial C}{\partial S}=rC \]</p><p class='eq'>\[ C=S\,N(d_1)-Ke^{-rT}N(d_2) \]</p><p>\(\mu\) is nowhere in the price. Here \(S_0=100\) DH, \(T=1\) year and \(r=3\%\).</p><p class="vers-fiche"><a class="bouton leger" href="call-black-scholes.pdf">One-page note (PDF)</a></p></div>
 <p class="avis">Educational content, simplified model. This is not investment advice. Investing carries a risk of capital loss.</p>
 </main>
-<script src="graphe.js?v=15"></script>
-<script src="outils.js?v=15"></script>
-<script src="hedging.js?v=15"></script>
-<script src="stats.js?v=15"></script>
+<script src="graphe.js?v=16"></script>
+<script src="outils.js?v=16"></script>
+<script src="hedging.js?v=16"></script>
+<script src="stats.js?v=16"></script>
 </body>
 </html>
