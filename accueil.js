@@ -1,6 +1,10 @@
 /* Construit la page d'accueil à partir de contenu.js */
 const el = (balise, classe, texte) => { const e = document.createElement(balise); if (classe) e.className = classe; if (texte) e.textContent = texte; return e; };
 
+/* Grand titre en Darija (écrit de droite à gauche) */
+const darija = (balise, classe, texte) => { const e = el(balise, "darija " + classe, texte); e.dir = "rtl"; e.lang = "ary"; return e; };
+const titreTheme = (balise, theme) => SITE.themes[theme] ? darija(balise, "", SITE.themes[theme]) : el(balise, "", theme);
+
 document.title = SITE.nom + ": notes and simulations";
 document.querySelectorAll("[data-nom]").forEach(e => e.textContent = SITE.nom);
 document.getElementById("texte-apropos").textContent = SITE.apropos;
@@ -77,16 +81,16 @@ for (const theme of new Set(SITE.simulations.map(s => s.theme))) {
   for (const s of SITE.simulations.filter(s => s.theme === theme)) {
     const a = el("a", "carte rangee"), t = el("div"); a.href = s.fichier + location.search;
     if (apercus[s.fichier]) { const c = el("canvas"); c.setAttribute("aria-hidden", "true"); c.dataset.apercu = s.fichier; a.append(c); }
-    t.append(el("h3", "", s.titre), el("p", "", s.texte)); a.append(t); liste.append(a);
+    t.append(darija("h3", "", s.darija), el("p", "", s.titre)); a.append(t); liste.append(a);
   }
-  devant.append(el("h2", "", theme), el("p", "intro", liste.children.length > 1 ? "Simulations to play with yourself." : "A simulation to play with yourself."), liste); ecran.append(devant); zoneSims.append(ecran);
+  devant.append(titreTheme("h2", theme), el("p", "intro", theme + (liste.children.length > 1 ? " simulations to play with yourself." : ": a simulation to play with yourself.")), liste); ecran.append(devant); zoneSims.append(ecran);
 }
 /* Les fiches, regroupées par thème : le titre ouvre le PDF, le bouton le télécharge */
 const zoneFiches = document.getElementById("liste-fiches");
 for (const theme of new Set(SITE.fiches.map(f => f.theme))) {
-  const bloc = el("div", "groupe"); bloc.append(el("h3", "", theme));
+  const bloc = el("div", "groupe"); bloc.append(titreTheme("h3", theme));
   for (const f of SITE.fiches.filter(f => f.theme === theme)) {
-    const d = el("div", "fiche"), lire = el("a", "titre-fiche", f.titre), prendre = el("a", "telecharger", "Download"); lire.href = prendre.href = f.fichier; prendre.download = f.fichier; prendre.setAttribute("aria-label", "Download " + f.titre); d.append(lire, prendre); bloc.append(d);
+    const d = el("div", "fiche"), lire = el("a", "titre-fiche"), prendre = el("a", "telecharger", "Download"); lire.href = prendre.href = f.fichier; prendre.download = f.fichier; prendre.setAttribute("aria-label", "Download " + f.titre); lire.append(darija("span", "", f.darija), el("small", "", f.titre)); d.append(prendre, lire); bloc.append(d);
   }
   zoneFiches.append(bloc);
 }

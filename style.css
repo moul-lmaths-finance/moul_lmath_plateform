@@ -1,5 +1,6 @@
 @font-face{font-family:Oxanium;src:url(oxanium.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Darija;src:url(reem-kufi-fun.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
 
 /* ===== PALETTES ===== */
 :root,[data-couleurs=futur]{color-scheme:dark;--fond:#060B26;--carte:#0D1540;--encre:#EAF0FF;--doux:#A3B0DC;--accent:#4DE4DC;--sur:#04122B;--trace:#FFB648;--trait:#2A3672;--maille:#3350F0;--perte:#8F7BFF}
@@ -185,3 +186,15 @@ footer{border-top:1px solid var(--trait);padding-block:26px;color:var(--doux);fo
 .titre-fiche{color:var(--encre);text-decoration:none;font-weight:600;padding:11px 0;flex:1;text-shadow:0 0 6px var(--fond),0 0 14px var(--fond)}
 .titre-fiche:hover{color:var(--accent)}
 .telecharger{padding:11px 0;font-size:.95rem;font-weight:600;text-shadow:0 0 6px var(--fond),0 0 14px var(--fond)}
+
+/* ===== Titres en Darija ===== */
+.darija{font-family:Darija,Oxanium,Figtree,sans-serif;letter-spacing:0;line-height:1.4;font-weight:600}
+h1.darija,h2.darija,h3.darija,h1 .darija{width:fit-content;display:block}
+.sim h1 small{display:block;margin-top:6px;font:500 1.15rem/1.4 Figtree,sans-serif;letter-spacing:0;color:var(--doux)}
+.sim h1{font-size:clamp(2rem,5.6vw,3.4rem)}
+.rangee>div{flex:1;min-width:0}
+.rangee h3.darija{width:auto;font-size:1.32rem;margin-bottom:2px}
+.rangee h3.darija+p{text-align:right}
+.titre-fiche{text-align:right}.titre-fiche .darija{display:block;font-size:1.18rem}
+.titre-fiche small{display:block;font-weight:400;font-size:.9rem;color:var(--doux);line-height:1.35}
+h1.darija,h2.darija,h1 .darija{text-align:left}

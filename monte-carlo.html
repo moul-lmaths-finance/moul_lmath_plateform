@@ -6,22 +6,22 @@
 <title>Monte Carlo on the stock market | Moul lMathFi</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="contenu.js?v=15"></script>
-<link rel="stylesheet" href="style.css?v=15">
+<script src="contenu.js?v=16"></script>
+<link rel="stylesheet" href="style.css?v=16">
 <script defer src="mathjax.js"></script>
 </head>
 <body>
 <header class="haut"><div class="page"><a data-retour href="index.html#simulations">← All simulations</a><a class="marque" data-accueil href="index.html"><img src="logo.svg" alt="Moul lMathFi" width="94" height="50"></a></div></header>
 <main class="page sim">
-<h1>Monte Carlo on the stock market</h1>
+<h1><span class="darija" dir="rtl" lang="ary">Monte Carlo: جرّب المستقبل ألف مرة</span><small>Monte Carlo on the stock market</small></h1>
 <p>Nobody knows the future, so draw many futures and take the average.</p>
 <div class="panneau"><canvas id="g" role="img" aria-label="Simulated price scenarios"></canvas><div class="legende"><span><i style="background:var(--trace)"></i>Ends above 100 DH</span><span><i style="background:var(--perte)"></i>Ends below</span><span><i style="background:var(--accent)"></i>Exact mean</span></div><div class="boutons" style="margin-top:14px"><button type="button" class="bouton" id="cent">Add 100 scenarios</button><button type="button" class="bouton leger" id="dix">Add 10</button><button type="button" class="bouton leger" id="mille">Add 1,000</button><button type="button" class="bouton leger" id="zero">Start again</button></div><p class="resultat" id="r" aria-live="polite"></p><p id="detail" class="detail"></p><div class="reglages"><label>Drift μ <output></output><input type="range" id="mu" min="-10" max="20" step="1" value="8" data-u="%" data-d="0"></label><label>Volatility σ <output></output><input type="range" id="sigma" min="5" max="60" step="1" value="20" data-u="%" data-d="0"></label><label>Horizon <output></output><input type="range" id="T" min="1" max="10" step="1" value="1" data-u=" yr" data-d="0"></label></div></div><h2 class="titre2">The average settles down</h2><div class="panneau"><canvas id="h" role="img" aria-label="Running average of the scenarios"></canvas><div class="legende"><span><i style="background:var(--encre)"></i>Average so far</span><span><i style="background:var(--accent)"></i>Exact value</span><span><i style="background:var(--maille)"></i>95% zone</span></div></div>
 <div class="formule"><h2>The formula</h2><p class='eq'>\[ \hat m_N=\frac1N\sum_{i=1}^N S_T^{(i)}\ \longrightarrow\ E[S_T]=S_0e^{\mu T} \]</p><p>The error shrinks slowly. To divide it by 10, you need 100 times more scenarios:</p><p class='eq'>\[ \text{error}\approx 1.96\,\frac{s}{\sqrt N} \]</p><p class="vers-fiche"><a class="bouton leger" href="monte-carlo.pdf">One-page note (PDF)</a></p></div>
 <p class="avis">Educational content, simplified model. This is not investment advice. Investing carries a risk of capital loss.</p>
 </main>
-<script src="graphe.js?v=15"></script>
-<script src="outils.js?v=15"></script>
-<script src="monte-carlo.js?v=15"></script>
-<script src="stats.js?v=15"></script>
+<script src="graphe.js?v=16"></script>
+<script src="outils.js?v=16"></script>
+<script src="monte-carlo.js?v=16"></script>
+<script src="stats.js?v=16"></script>
 </body>
 </html>

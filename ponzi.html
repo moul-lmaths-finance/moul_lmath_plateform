@@ -6,22 +6,22 @@
 <title>Anatomy of a Ponzi scheme | Moul lMathFi</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="contenu.js?v=15"></script>
-<link rel="stylesheet" href="style.css?v=15">
+<script src="contenu.js?v=16"></script>
+<link rel="stylesheet" href="style.css?v=16">
 <script defer src="mathjax.js"></script>
 </head>
 <body>
 <header class="haut"><div class="page"><a data-retour href="index.html#simulations">← All simulations</a><a class="marque" data-accueil href="index.html"><img src="logo.svg" alt="Moul lMathFi" width="94" height="50"></a></div></header>
 <main class="page sim">
-<h1>Anatomy of a Ponzi scheme</h1>
+<h1><span class="darija" dir="rtl" lang="ary">Ponzi: كيخلص هادا بفلوس هادا</span><small>Anatomy of a Ponzi scheme</small></h1>
 <p>It promises a fixed return and invests nothing: each payment comes from the newcomers.</p>
 <div class="panneau"><canvas id="g" role="img" aria-label="Cash and debt of the scheme"></canvas><div class="legende"><span><i style="background:var(--trace)"></i>Owed to investors</span><span><i style="background:var(--accent)"></i>Cash really available</span></div><p class="resultat" id="r" aria-live="polite"></p><p id="detail" class="detail"></p><div class="reglages"><label>Promised return per month <output></output><input type="range" id="promesse" min="1" max="20" step="1" value="10" data-u="%" data-d="0"></label><label>Growth in recruits per month <output></output><input type="range" id="croissance" min="0" max="40" step="1" value="15" data-u="%" data-d="0"></label><label>People who can be recruited <output></output><input type="range" id="pop" min="3" max="6" step="0.5" value="4" data-u="" data-d="0"></label></div></div><h2 class="titre2">The recruits it needs</h2><div class="panneau"><canvas id="h" role="img" aria-label="New recruits each month"></canvas></div>
 <div class="formule"><h2>The formula</h2><p>Everyone deposits \(D=10{,}000\) DH, and 10 people start. With \(N_t\) investors and \(n_t\) newcomers, the cash moves by:</p><p class='eq'>\[ \Delta C_t=\underbrace{D\,n_t}_{\text{newcomers}}-\underbrace{r\,D\,N_{t-1}}_{\text{payments}} \]</p><p>Payments grow with everyone already in. When recruits run out, only the payments are left. A high, steady and guaranteed return is the classic warning sign.</p><p class="vers-fiche"><a class="bouton leger" href="ponzi.pdf">One-page note (PDF)</a></p></div>
 <p class="avis">Educational content, simplified model. This is not investment advice. Investing carries a risk of capital loss.</p>
 </main>
-<script src="graphe.js?v=15"></script>
-<script src="outils.js?v=15"></script>
-<script src="ponzi.js?v=15"></script>
-<script src="stats.js?v=15"></script>
+<script src="graphe.js?v=16"></script>
+<script src="outils.js?v=16"></script>
+<script src="ponzi.js?v=16"></script>
+<script src="stats.js?v=16"></script>
 </body>
 </html>
