@@ -83,7 +83,7 @@ for (const theme of new Set(SITE.simulations.map(s => s.theme))) {
     if (apercus[s.fichier]) { const c = el("canvas"); c.setAttribute("aria-hidden", "true"); c.dataset.apercu = s.fichier; a.append(c); }
     t.append(darija("h3", "", s.darija), el("p", "", s.titre)); a.append(t); liste.append(a);
   }
-  devant.append(titreTheme("h2", theme), el("p", "intro", theme + (liste.children.length > 1 ? " simulations to play with yourself." : ": a simulation to play with yourself.")), liste); ecran.append(devant); zoneSims.append(ecran);
+  devant.append(titreTheme("h2", theme), el("p", "intro", theme + (liste.children.length > 1 ? ": simulations to play with yourself." : ": a simulation to play with yourself.")), liste); ecran.append(devant); zoneSims.append(ecran);
 }
 /* Les fiches, regroupées par thème : le titre ouvre le PDF, le bouton le télécharge */
 const zoneFiches = document.getElementById("liste-fiches");
