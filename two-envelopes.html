@@ -6,8 +6,8 @@
 <title>The two envelopes | Moul lMathFi</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="contenu.js?v=19"></script>
-<link rel="stylesheet" href="style.css?v=19">
+<script src="contenu.js?v=20"></script>
+<link rel="stylesheet" href="style.css?v=20">
 <script defer src="mathjax.js"></script>
 </head>
 <body>
@@ -18,9 +18,9 @@
 <div class="panneau"><div class="centre"><div class="enveloppes" id="env"><button type="button">?</button><button type="button">?</button></div><p id="dit" aria-live="polite"></p><div class="boutons" id="decision" hidden><button type="button" class="bouton" id="changer">Switch</button><button type="button" class="bouton leger" id="garder">Keep</button></div><div class="boutons"><button type="button" class="bouton" id="encore" hidden>Play again</button></div></div></div><h2 class="titre2">What about many games?</h2><div class="panneau"><canvas id="g" role="img" aria-label="Average amount won by keeping and by switching"></canvas><div class="legende"><span><i style="background:var(--accent)"></i>Always keep</span><span><i style="background:var(--trace)"></i>Always switch</span></div><p class="resultat" id="r" aria-live="polite"></p><div class="boutons" style="margin-top:14px"><button type="button" class="bouton" id="cent">Play 100 games</button><button type="button" class="bouton leger" id="mille">Play 1,000 games</button><button type="button" class="bouton leger" id="zero">Clear</button></div></div>
 <div class="formule"><h2>The formula</h2><p>The tempting mistake, with \(A\) the amount you see:</p><p class='eq'>\[ \tfrac12\cdot 2A+\tfrac12\cdot\tfrac{A}{2}=\tfrac54A \]</p><p>The two cases do not share the same \(A\). Call the amounts \(X\) and \(2X\):</p><p class='eq'>\[ E[\text{keep}]=E[\text{switch}]=\frac{X+2X}{2}=\tfrac32X \]</p><p>Here \(X\) is a multiple of 10 between 10 and 200 DH, so both averages tend to 157.50 DH.</p><p class="vers-fiche"><a class="bouton leger" href="two-envelopes.pdf">One-page note (PDF)</a></p></div>
 </main>
-<script src="graphe.js?v=19"></script>
-<script src="outils.js?v=19"></script>
-<script src="two-envelopes.js?v=19"></script>
-<script src="stats.js?v=19"></script>
+<script src="graphe.js?v=20"></script>
+<script src="outils.js?v=20"></script>
+<script src="two-envelopes.js?v=20"></script>
+<script src="stats.js?v=20"></script>
 </body>
 </html>
