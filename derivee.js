@@ -26,4 +26,4 @@ vues.auChangement = reglages(({ a, h }) => {
     g.courbe(f, "--trace", 3); g.courbe(x => m * x + b, "--accent", 2.5); g.point(a, f(a), "--encre"); g.point(a + h, f(a + h), "--encre");
   }
   document.getElementById("r").innerHTML = `Slope of the secant: <strong>${nombre(m)}</strong>. Derivative f'(a) = 2a = ${nombre(2 * a)}.`;
-});
+}, cv.closest(".panneau"));

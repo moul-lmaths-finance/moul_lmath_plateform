@@ -198,3 +198,5 @@ h1.darija,h2.darija,h3.darija,h1 .darija{width:fit-content;display:block}
 .titre-fiche{text-align:right}.titre-fiche .darija{display:block;font-size:1.18rem}
 .titre-fiche small{display:block;font-weight:400;font-size:.9rem;color:var(--doux);line-height:1.35}
 h1.darija,h2.darija,h1 .darija{text-align:left}
+.panneau canvas.grand{height:clamp(330px,52vw,500px)}
+.boutons button:disabled{opacity:.45;cursor:default}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logarithm and exponential | Moul lMathFi</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="contenu.js?v=21"></script>
+<link rel="stylesheet" href="style.css?v=21">
+<script defer src="mathjax.js"></script>
+</head>
+<body>
+<header class="haut"><div class="page"><a data-retour href="index.html#simulations">← All simulations</a><a class="marque" data-accueil href="index.html"><img src="logo.svg" alt="Moul lMathFi" width="94" height="50"></a></div></header>
+<main class="page sim">
+<h1><span class="darija" dir="rtl" lang="ary">ln و exp: وحدة كتعكس الأخرى</span><small>Logarithm and exponential</small></h1>
+<p>Each one undoes the other. On the graph, they are mirror images across the line y = x.</p>
+<div class="panneau"><canvas id="g" role="img" aria-label="Exponential and logarithm curves, symmetric about y = x"></canvas><div class="legende"><span><i style="background:var(--trace)"></i>eˣ</span><span><i style="background:var(--accent)"></i>ln x</span><span><i style="background:var(--maille)"></i>y = x</span></div><p class="resultat" id="r" aria-live="polite"></p><p id="detail" class="detail"></p><div class="reglages"><label>Point a <output></output><input type="range" id="a" min="-3" max="1.5" step="0.1" value="1" data-u="" data-d="1"></label></div></div><h2 class="titre2">The race to infinity</h2><div class="panneau"><div id="choix"></div><canvas id="h" role="img" aria-label="Ratio of two functions going to zero" class="moyen"></canvas><p class="resultat" id="rc" aria-live="polite"></p><div class="reglages"><label>Power n <output></output><input type="range" id="n" min="1" max="10" step="1" value="3" data-u="" data-d="0"></label><label>Position x <output></output><input type="range" id="x" min="1" max="60" step="1" value="10" data-u="" data-d="0"></label></div></div>
+<div class="formule"><h2>The formula</h2><p class='eq'>\[ y=e^x\iff x=\ln y\quad(y>0) \]</p><p class='eq'>\[ \ln(ab)=\ln a+\ln b\qquad e^{a+b}=e^a\,e^b \]</p><p>In the long run, the exponential beats every power, and every power beats the logarithm:</p><p class='eq'>\[ \lim_{x\to+\infty}\frac{x^n}{e^x}=0\qquad\lim_{x\to+\infty}\frac{\ln x}{x^n}=0 \]</p><p class="vers-fiche"><a class="bouton leger" href="ln-exp.pdf">One-page note (PDF)</a></p></div>
+</main>
+<script src="graphe.js?v=21"></script>
+<script src="outils.js?v=21"></script>
+<script src="ln-exp.js?v=21"></script>
+<script src="stats.js?v=21"></script>
+</body>
+</html>

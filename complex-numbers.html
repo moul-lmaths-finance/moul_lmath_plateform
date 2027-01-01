@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complex numbers and the complex plane | Moul lMathFi</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="contenu.js?v=21"></script>
+<link rel="stylesheet" href="style.css?v=21">
+<script defer src="mathjax.js"></script>
+</head>
+<body>
+<header class="haut"><div class="page"><a data-retour href="index.html#simulations">← All simulations</a><a class="marque" data-accueil href="index.html"><img src="logo.svg" alt="Moul lMathFi" width="94" height="50"></a></div></header>
+<main class="page sim">
+<h1><span class="darija" dir="rtl" lang="ary">الأعداد العقدية: الضرب هو الدوران</span><small>Complex numbers and the complex plane</small></h1>
+<p>A complex number is a point of the plane. Adding moves it, multiplying turns and stretches it. Drag the points.</p>
+<div class="panneau"><div id="choix"></div><canvas id="g" role="img" aria-label="Complex plane with z and the result of the operation" class="grand"></canvas><p class="resultat" id="r" aria-live="polite"></p><p id="detail" class="detail"></p><div class="reglages"><label>Modulus of z <output></output><input type="range" id="r" min="0" max="2.5" step="0.05" value="1.5" data-u="" data-d="2"></label><label>Argument of z <output></output><input type="range" id="t" min="-180" max="180" step="1" value="40" data-u="°" data-d="0"></label></div><div data-m="12"><div class="reglages"><label>Modulus of w <output></output><input type="range" id="r2" min="0" max="2.5" step="0.05" value="1.2" data-u="" data-d="2"></label><label>Argument of w <output></output><input type="range" id="t2" min="-180" max="180" step="1" value="65" data-u="°" data-d="0"></label></div></div><div data-m="3"><div class="reglages"><label>Power n <output></output><input type="range" id="n" min="1" max="12" step="1" value="5" data-u="" data-d="0"></label></div></div></div>
+<div class="formule"><h2>The formula</h2><p class='eq'>\[ z=a+ib=r(\cos\theta+i\sin\theta)=r\,e^{i\theta} \]</p><p class='eq'>\[ r=|z|=\sqrt{a^2+b^2}\qquad z\bar z=|z|^2 \]</p><p>Multiplying by \(z\) multiplies lengths by \(r\) and turns by the angle \(\theta\). With powers, this gives De Moivre's formula:</p><p class='eq'>\[ (\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta \]</p><p class="vers-fiche"><a class="bouton leger" href="complex-numbers.pdf">One-page note (PDF)</a></p></div>
+</main>
+<script src="graphe.js?v=21"></script>
+<script src="outils.js?v=21"></script>
+<script src="complex-numbers.js?v=21"></script>
+<script src="stats.js?v=21"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Differential equations | Moul lMathFi</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="contenu.js?v=21"></script>
+<link rel="stylesheet" href="style.css?v=21">
+<script defer src="mathjax.js"></script>
+</head>
+<body>
+<header class="haut"><div class="page"><a data-retour href="index.html#simulations">← All simulations</a><a class="marque" data-accueil href="index.html"><img src="logo.svg" alt="Moul lMathFi" width="94" height="50"></a></div></header>
+<main class="page sim">
+<h1><span class="darija" dir="rtl" lang="ary">المعادلات التفاضلية: شكون هي الدالة؟</span><small>Differential equations</small></h1>
+<p>The unknown is not a number, it is a whole function. The equation gives its slope at every point.</p>
+<div class="panneau"><canvas id="g" role="img" aria-label="Slope field and solution curves"></canvas><div class="legende"><span><i style="background:var(--trace)"></i>Solution from your starting point</span><span><i style="background:var(--trait)"></i>Other solutions</span><span><i style="background:var(--maille)"></i>Slope at each point</span></div><p class="resultat" id="r" aria-live="polite"></p><p id="detail" class="detail"></p><div class="reglages"><label>a <output></output><input type="range" id="a" min="-2" max="2" step="0.1" value="-1" data-u="" data-d="1"></label><label>b <output></output><input type="range" id="b" min="-3" max="3" step="0.1" value="2" data-u="" data-d="1"></label><label>Starting value y(0) <output></output><input type="range" id="y0" min="-4" max="4" step="0.1" value="-3" data-u="" data-d="1"></label></div></div><h2 class="titre2">A mass on a spring</h2><div class="panneau"><canvas id="h" role="img" aria-label="Oscillation of a mass on a spring"></canvas><p class="resultat" id="rh" aria-live="polite"></p><div class="boutons" style="margin-top:14px"><button type="button" class="bouton" id="jouer">Release the mass</button></div><div class="reglages"><label>ω <output></output><input type="range" id="w" min="0.5" max="4" step="0.1" value="2" data-u="" data-d="1"></label><label>Starting position y(0) <output></output><input type="range" id="p0" min="-3" max="3" step="0.1" value="2" data-u="" data-d="1"></label><label>Starting speed y′(0) <output></output><input type="range" id="v0" min="-2" max="2" step="0.1" value="0" data-u="" data-d="1"></label></div></div>
+<div class="formule"><h2>The formula</h2><p>First order, as in the first graph (\(a\neq0\)):</p><p class='eq'>\[ y^{\prime}=ay+b\ \Longrightarrow\ y=C\,e^{ax}-\frac ba \]</p><p>Second order, as for the spring:</p><p class='eq'>\[ y^{\prime\prime}+\omega^2y=0\ \Longrightarrow\ y=A\cos\omega t+B\sin\omega t \]</p><p>The starting conditions give the constants: \(C=y(0)+\frac ba\), \(A=y(0)\) and \(B=\frac{y^{\prime}(0)}{\omega}\).</p><p class="vers-fiche"><a class="bouton leger" href="differential-equations.pdf">One-page note (PDF)</a></p></div>
+</main>
+<script src="graphe.js?v=21"></script>
+<script src="outils.js?v=21"></script>
+<script src="differential-equations.js?v=21"></script>
+<script src="stats.js?v=21"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limits and indeterminate forms | Moul lMathFi</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="contenu.js?v=21"></script>
+<link rel="stylesheet" href="style.css?v=21">
+<script defer src="mathjax.js"></script>
+</head>
+<body>
+<header class="haut"><div class="page"><a data-retour href="index.html#simulations">← All simulations</a><a class="marque" data-accueil href="index.html"><img src="logo.svg" alt="Moul lMathFi" width="94" height="50"></a></div></header>
+<main class="page sim">
+<h1><span class="darija" dir="rtl" lang="ary">النهايات: علاش ⁦0/0⁩ ما كتعني والو؟</span><small>Limits and indeterminate forms</small></h1>
+<p>0/0 is not a number, it is a question. Depending on the function, the answer can be 0, 1/2 or 1. Move closer and see.</p>
+<div class="panneau"><div id="formes"></div><div id="exemples"></div><canvas id="g" role="img" aria-label="Graph of the chosen function near the limit"></canvas><div class="legende"><span><i style="background:var(--trace)"></i>Function</span><span><i style="background:var(--accent)"></i>Limit</span></div><p class="resultat" id="r" aria-live="polite"></p><p id="detail" class="detail"></p><div class="reglages"><label>Move closer to the limit <output></output><input type="range" id="t" min="0" max="100" step="1" value="0" data-u="%" data-d="0"></label></div><div class="boutons" style="margin-top:14px"><button type="button" class="bouton" id="lire">Play</button></div></div>
+<div class="formule"><h2>The formula</h2><p>Four forms tell you nothing on their own. You have to rewrite the expression first:</p><p class='eq'>\[ \frac00\qquad\frac{\infty}{\infty}\qquad\infty-\infty\qquad0\times\infty \]</p><p>The tools: factor by the largest term, multiply by the conjugate, recognise a derivative, or use compared growth.</p><p class='eq'>\[ \lim_{x\to a}\frac{f(x)-f(a)}{x-a}=f^{\prime}(a) \]</p><p class="vers-fiche"><a class="bouton leger" href="limits.pdf">One-page note (PDF)</a></p></div>
+</main>
+<script src="graphe.js?v=21"></script>
+<script src="outils.js?v=21"></script>
+<script src="limits.js?v=21"></script>
+<script src="stats.js?v=21"></script>
+</body>
+</html>

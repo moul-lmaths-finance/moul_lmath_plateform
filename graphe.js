@@ -21,6 +21,8 @@ function graphe(cv, { x: [x0, x1], y: [y0, y1], nomX = "", nomY = "", formatY = 
   }
   const dedans = faire => { c.save(); c.beginPath(); c.rect(m[3], m[0] - 1, W - m[3] - m[1] + 1, H - m[0] - m[2] + 2); c.clip(); faire(); c.restore(); };
   const g = {
+    X, Y, vers: (a, b) => [x0 + (a - m[3]) / (W - m[3] - m[1]) * (x1 - x0), y0 + (H - m[2] - b) / (H - m[0] - m[2]) * (y1 - y0)],
+    axes() { if (x0 < 0 && x1 > 0) g.ligne([[0, y0], [0, y1]], "--maille", 1.3); if (y0 < 0 && y1 > 0) g.ligne([[x0, 0], [x1, 0]], "--maille", 1.3); },
     ligne(pts, coul, ep = 2, tirets = [], alpha = 1) { dedans(() => { c.globalAlpha = alpha; c.strokeStyle = couleur(coul); c.lineWidth = ep; c.lineJoin = c.lineCap = "round"; c.setLineDash(tirets); c.beginPath(); for (const p of pts) c.lineTo(X(p[0]), Y(p[1])); if (ep >= 2.5) { c.globalAlpha = alpha * .16; c.lineWidth = ep * 4; c.stroke(); c.globalAlpha = alpha; c.lineWidth = ep; } c.stroke(); }); },
     courbe(f, coul, ep, tirets) { g.ligne(Array.from({ length: 241 }, (_, i) => { const v = x0 + (x1 - x0) * i / 240; return [v, f(v)]; }), coul, ep, tirets); },
     barre(a, b, y, coul, alpha = 1) { dedans(() => { c.globalAlpha = alpha; c.fillStyle = couleur(coul); c.fillRect(X(a), Y(y), Math.max(1, X(b) - X(a) - 1), Y(Math.max(0, y0)) - Y(y)); }); },
@@ -32,8 +34,8 @@ function graphe(cv, { x: [x0, x1], y: [y0, y1], nomX = "", nomY = "", formatY = 
 }
 
 /* Relie les curseurs à la fonction de dessin : v.nom contient la valeur de l'input id="nom" */
-function reglages(dessiner) {
-  const v = {}, champs = [...document.querySelectorAll(".reglages input")];
+function reglages(dessiner, boite = document) {
+  const v = {}, champs = [...boite.querySelectorAll(".reglages input")];
   const maj = () => { for (const i of champs) { v[i.id] = +i.value; i.parentNode.querySelector("output").textContent = nombre(+i.value, +(i.dataset.d || 0)) + (i.dataset.u || ""); } dessiner(v); };
   champs.forEach(i => i.addEventListener("input", maj)); addEventListener("resize", maj);
   document.fonts?.ready.then(maj); maj(); return maj;
