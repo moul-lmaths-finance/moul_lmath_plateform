@@ -19,8 +19,8 @@ const SITE = {
   // Une ligne par PDF. « darija » est le grand titre, « titre » le petit titre anglais. Dépose le fichier à côté des autres, sans dossier.
   fiches: [
     { darija: "الاشتقاق؟", titre: "The derivative", theme: "Calculus", fichier: "derivee.pdf" },
-    { darija: "التيست طلع positif: واش بصح راك مريض؟", titre: "The positive medical test", theme: "Probability", fichier: "medical-test.pdf" },
-    { darija: "تلاتة ديال البيبان: تبدل الاختيار ولا تبقى؟", titre: "Monty Hall", theme: "Probability", fichier: "monty-hall.pdf" },
+    { darija: "test طلع positif: واش بصح راك مريض؟", titre: "The positive medical test", theme: "Probability", fichier: "medical-test.pdf" },
+    { darija: "تلاتة ديال البيبان: تبدل الاختيار ولا لا ؟", titre: "Monty Hall", theme: "Probability", fichier: "monty-hall.pdf" },
     { darija: "المفارقة ديال جوج ديال les enveloppes", titre: "The two envelopes", theme: "Probability", fichier: "two-envelopes.pdf" },
     { darija: "جوج تزادو فنفس النهار!", titre: "The birthday paradox", theme: "Probability", fichier: "birthday-paradox.pdf" },
     { darija: "شحال خاصك تجمع باش تكمل la collection؟", titre: "The token collector", theme: "Probability", fichier: "coupon-collector.pdf" },
@@ -37,8 +37,8 @@ const SITE = {
   // Une ligne par simulation. Un écran par thème, dans l'ordre ci-dessous.
   simulations: [
     { darija: "الاشتقاق؟", titre: "The secant becomes a tangent", theme: "Calculus", fichier: "derivee.html" },
-    { darija: "التيست طلع positif: واش بصح راك مريض؟", titre: "The positive medical test", theme: "Probability", fichier: "medical-test.html" },
-    { darija: "تلاتة ديال البيبان: تبدل الاختيار ولا تبقى؟", titre: "The three doors", theme: "Probability", fichier: "monty-hall.html" },
+    { darija: "test طلع positif: واش بصح راك مريض؟", titre: "The positive medical test", theme: "Probability", fichier: "medical-test.html" },
+    { darija: "تلاتة ديال البيبان: تبدل الاختيار ولا لا ؟", titre: "The three doors", theme: "Probability", fichier: "monty-hall.html" },
     { darija: "المفارقة ديال جوج ديال les enveloppes", titre: "The two envelopes", theme: "Probability", fichier: "two-envelopes.html" },
     { darija: "جوج تزادو فنفس النهار!", titre: "The birthday paradox", theme: "Probability", fichier: "anniversaires.html" },
     { darija: "شحال خاصك تجمع باش تكمل la collection؟", titre: "The token collector", theme: "Probability", fichier: "coupon-collector.html" },
