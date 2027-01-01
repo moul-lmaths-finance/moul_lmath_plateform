@@ -6,22 +6,22 @@
 <title>From a random walk to GBM | Moul lMathFi</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="contenu.js?v=17"></script>
-<link rel="stylesheet" href="style.css?v=17">
+<script src="contenu.js?v=18"></script>
+<link rel="stylesheet" href="style.css?v=18">
 <script defer src="mathjax.js"></script>
 </head>
 <body>
 <header class="haut"><div class="page"><a data-retour href="index.html#simulations">← All simulations</a><a class="marque" data-accueil href="index.html"><img src="logo.svg" alt="Moul lMathFi" width="94" height="50"></a></div></header>
 <main class="page sim">
-<h1><span class="darija" dir="rtl" lang="ary">من pile ou face حتى لثمن السهم</span><small>From a random walk to GBM</small></h1>
+<h1><span class="darija" dir="rtl" lang="ary">من pile ou face حتى لثمن السهم ب GBM</span><small>From a random walk to GBM</small></h1>
 <p>How do you go from flipping a coin to modelling a stock price? In three steps.</p>
 <div class="panneau"><div id="vue"></div><canvas id="g" role="img" aria-label="Simulated paths"></canvas><p class="resultat" id="r" aria-live="polite"></p><div class="reglages"><label>Steps per year <output></output><input type="range" id="p" min="2" max="10" step="1" value="4" data-u="" data-d="0"></label><label>Drift μ <output></output><input type="range" id="mu" min="-20" max="30" step="1" value="8" data-u="%" data-d="0"></label><label>Volatility σ <output></output><input type="range" id="sigma" min="5" max="80" step="1" value="30" data-u="%" data-d="0"></label></div><div class="boutons" style="margin-top:14px"><button type="button" class="bouton" id="tirer">New paths</button></div></div>
 <div class="formule"><h2>The formula</h2><p class='eq'>\[ W_t\approx\sum_{i=1}^{nt}\frac{\pm1}{\sqrt n}\ \longrightarrow\ \mathcal N(0,t) \]</p><p class='eq'>\[ \frac{dS_t}{S_t}=\mu\,dt+\sigma\,dW_t \]</p><p class='eq'>\[ S_t=S_0\,e^{\left(\mu-\frac{\sigma^2}{2}\right)t+\sigma W_t} \]</p><p class="vers-fiche"><a class="bouton leger" href="random-walk-gbm.pdf">One-page note (PDF)</a></p></div>
 <p class="avis">Educational content, simplified model. This is not investment advice. Investing carries a risk of capital loss.</p>
 </main>
-<script src="graphe.js?v=17"></script>
-<script src="outils.js?v=17"></script>
-<script src="random-walk-gbm.js?v=17"></script>
-<script src="stats.js?v=17"></script>
+<script src="graphe.js?v=18"></script>
+<script src="outils.js?v=18"></script>
+<script src="random-walk-gbm.js?v=18"></script>
+<script src="stats.js?v=18"></script>
 </body>
 </html>
