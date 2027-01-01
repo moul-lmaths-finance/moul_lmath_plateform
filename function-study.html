@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The complete study of a function | Moul lMathFi</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="contenu.js?v=21"></script>
+<link rel="stylesheet" href="style.css?v=21">
+<script defer src="mathjax.js"></script>
+</head>
+<body>
+<header class="haut"><div class="page"><a data-retour href="index.html#simulations">← All simulations</a><a class="marque" data-accueil href="index.html"><img src="logo.svg" alt="Moul lMathFi" width="94" height="50"></a></div></header>
+<main class="page sim">
+<h1><span class="darija" dir="rtl" lang="ary">دراسة دالة كاملة: خطوة بخطوة</span><small>The complete study of a function</small></h1>
+<p>Five steps, always in the same order. Follow them and the curve draws itself.</p>
+<div class="panneau"><div id="choix"></div><div id="etapes"></div><div id="tab" style="margin:6px 0 14px"></div><canvas id="g" role="img" aria-label="Graph of the function, built step by step"></canvas><div class="legende"><span><i style="background:var(--trace)"></i>Increasing</span><span><i style="background:var(--perte)"></i>Decreasing</span><span><i style="background:var(--accent)"></i>Asymptotes and extrema</span></div><p class="resultat" id="r" aria-live="polite"></p><div class="boutons" style="margin-top:14px"><button type="button" class="bouton" id="suite">Next step</button></div></div>
+<div class="formule"><h2>The formula</h2><p>Everything comes from the sign of the derivative:</p><p class='eq'>\[ \begin{aligned}f^{\prime}>0&\Rightarrow f\text{ increasing}\\ f^{\prime}<0&\Rightarrow f\text{ decreasing}\end{aligned} \]</p><p>An oblique asymptote \(y=ax+b\) is found with two limits:</p><p class='eq'>\[ a=\lim_{x\to\infty}\frac{f(x)}{x}\qquad b=\lim_{x\to\infty}\big(f(x)-ax\big) \]</p><p class="vers-fiche"><a class="bouton leger" href="function-study.pdf">One-page note (PDF)</a></p></div>
+</main>
+<script src="graphe.js?v=21"></script>
+<script src="outils.js?v=21"></script>
+<script src="function-study.js?v=21"></script>
+<script src="stats.js?v=21"></script>
+</body>
+</html>

@@ -3,25 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The secant becomes a tangent | Moul lMathFi</title>
+<title>Derivative and primitive | Moul lMathFi</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="contenu.js?v=20"></script>
-<link rel="stylesheet" href="style.css?v=20">
+<script src="contenu.js?v=21"></script>
+<link rel="stylesheet" href="style.css?v=21">
 <script defer src="mathjax.js"></script>
 </head>
 <body>
 <header class="haut"><div class="page"><a data-retour href="index.html#simulations">← All simulations</a><a class="marque" data-accueil href="index.html"><img src="logo.svg" alt="Moul lMathFi" width="94" height="50"></a></div></header>
 <main class="page sim">
-<h1><span class="darija" dir="rtl" lang="ary">الاشتقاق؟</span><small>The secant becomes a tangent</small></h1>
-<p>Let h go to 0: the line through the two points settles onto the curve f(x) = x².</p>
-<div class="panneau"><canvas id="g" role="img" aria-label="Graph of x² and its secant line"></canvas><div class="legende"><span><i style="background:var(--trace)"></i>f(x) = x²</span><span><i style="background:var(--accent)"></i>Secant</span></div><div class="reglages"><label>Point a <output></output><input type="range" id="a" min="0" max="2" step="0.1" value="1" data-u="" data-d="1"></label><label>Gap h <output></output><input type="range" id="h" min="0.01" max="1.5" step="0.01" value="1.2" data-u="" data-d="2"></label></div><p class="resultat" id="r" aria-live="polite"></p></div>
-<div class="formule"><h2>The formula</h2><p>The slope of the secant is the rate of change:</p><p class='eq'>\[ \frac{(a+h)^2-a^2}{h}=2a+h \]</p><p>As \(h\) goes to 0, we are left with \(f'(a)=2a\), the slope of the tangent.</p><p class="vers-fiche"><a class="bouton leger" href="derivee.pdf">One-page note (PDF)</a></p></div>
+<h1><span class="darija" dir="rtl" lang="ary">الاشتقاق و الدالة الأصلية: شنو العلاقة؟</span><small>Derivative and primitive</small></h1>
+<p>One measures a slope, the other adds up an area. They look unrelated, yet each one undoes the other.</p>
+<h2 class="titre2" style="margin-top:20px">1. The derivative is a slope</h2><p>Let h go to 0: the line through the two points settles onto the curve f(x) = x².</p><div class="panneau"><canvas id="g" role="img" aria-label="Graph of x² and its secant line"></canvas><div class="legende"><span><i style="background:var(--trace)"></i>f(x) = x²</span><span><i style="background:var(--accent)"></i>Secant</span></div><div class="reglages"><label>Point a <output></output><input type="range" id="a" min="0" max="2" step="0.1" value="1" data-u="" data-d="1"></label><label>Gap h <output></output><input type="range" id="h" min="0.01" max="1.5" step="0.01" value="1.2" data-u="" data-d="2"></label></div><p class="resultat" id="r" aria-live="polite"></p></div><h2 class="titre2">2. The integral is an area</h2><p>Add up thin rectangles. The more you use, the closer you get to the exact area.</p><div class="panneau"><canvas id="aire" role="img" aria-label="Area under x squared filled with rectangles"></canvas><p class="resultat" id="ra" aria-live="polite"></p><div class="reglages"><label>Rectangles n <output></output><input type="range" id="n" min="1" max="100" step="1" value="6" data-u="" data-d="0"></label><label>Right end b <output></output><input type="range" id="b" min="0.5" max="3" step="0.1" value="2.5" data-u="" data-d="1"></label></div></div><h2 class="titre2">3. The link between them</h2><p>F(x) is the area under f from 0 to x. Move x: the slope of F is exactly the height of f.</p><div class="panneau"><div id="choix"></div><canvas id="grandF" role="img" aria-label="Primitive F with its tangent" class="moyen"></canvas><canvas id="petitf" role="img" aria-label="Function f with the area under it" class="moyen"></canvas><div class="legende"><span><i style="background:var(--accent)"></i>F, the area so far</span><span><i style="background:var(--trace)"></i>f and its area (positive)</span><span><i style="background:var(--perte)"></i>Area counted as negative</span></div><p class="resultat" id="rl" aria-live="polite"></p><div class="reglages"><label>Position x <output></output><input type="range" id="t" min="0" max="100" step="0.5" value="35" data-u="%" data-d="0"></label></div><div class="boutons" style="margin-top:14px"><button type="button" class="bouton" id="lire">Play</button></div></div>
+<div class="formule"><h2>The formula</h2><p>The derivative is the limit of the slope:</p><p class='eq'>\[ f^{\prime}(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h} \]</p><p>Going the other way, the area function is a primitive of \(f\), when \(f\) is continuous:</p><p class='eq'>\[ F(x)=\int_0^x f(t)\,dt\ \Longrightarrow\ F^{\prime}(x)=f(x) \]</p><p>So any primitive gives the exact area, without rectangles:</p><p class='eq'>\[ \int_a^b f(x)\,dx=F(b)-F(a) \]</p><p class="vers-fiche"><a class="bouton leger" href="derivee.pdf">One-page note (PDF)</a></p></div>
 </main>
-<script src="graphe.js?v=20"></script>
-<script src="three.js?v=20"></script>
-<script src="scene3d.js?v=20"></script>
-<script src="derivee.js?v=20"></script>
-<script src="stats.js?v=20"></script>
+<script src="graphe.js?v=21"></script>
+<script src="outils.js?v=21"></script>
+<script src="three.js?v=21"></script>
+<script src="scene3d.js?v=21"></script>
+<script src="derivee.js?v=21"></script>
+<script src="primitive.js?v=21"></script>
+<script src="stats.js?v=21"></script>
 </body>
 </html>

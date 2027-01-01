@@ -19,3 +19,12 @@ function segments(id, noms, auChoix, i = 0) {
 /* Compte les valeurs par tranche entre a et b */
 const histo = (v, a, b, n) => { const h = new Array(n).fill(0); for (const x of v) { const k = Math.floor((x - a) / (b - a) * n); if (k >= 0 && k < n) h[k]++; } return h; };
 const quantile = (v, p) => { const t = [...v].sort((a, b) => a - b); return t[Math.min(t.length - 1, Math.floor(p * t.length))]; };
+/* Fenêtre de hauteur h centrée en (cx, cy) avec la même échelle sur les deux axes */
+const orthonorme = (cv, cx, cy, h) => { const l = h * (cv.clientWidth - 66) / (cv.clientHeight - 70); return { x: [cx - l / 2, cx + l / 2], y: [cy - h / 2, cy + h / 2] }; };
+/* Nombre lisible, avec une puissance de 10 s'il est très grand ou très petit */
+const lisible = (v, d = 4) => { const a = Math.abs(v); if (a === 0 || (a >= 10 ** -d && a < 1e6)) return nombre(v, a >= 1000 ? 0 : a >= 100 ? 1 : d); const e = Math.floor(Math.log10(a)); return `${nombre(v / 10 ** e, 2)} × 10<sup>${String(e).replace("-", "−")}</sup>`; };
+/* Fait avancer un curseur du début à la fin en d secondes ; un deuxième appel arrête */
+function lecture(bouton, curseur, d) {
+  let id = 0; const nom = bouton.textContent, fin = () => { cancelAnimationFrame(id); id = 0; bouton.textContent = nom; };
+  bouton.onclick = () => { if (id) return fin(); const t0 = performance.now(), a = +curseur.min, b = +curseur.max; bouton.textContent = "Stop"; const pas = t => { const p = Math.min(1, Math.max(0, t - t0) / d / 1000); curseur.value = a + (b - a) * p; curseur.dispatchEvent(new Event("input")); if (p < 1) id = requestAnimationFrame(pas); else fin(); }; id = requestAnimationFrame(pas); };
+}

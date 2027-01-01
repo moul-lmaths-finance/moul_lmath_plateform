@@ -14,11 +14,17 @@ const SITE = {
   statistiques: "GTM-585JVGJC",
 
   // Titre de chaque thème en Darija. Un thème absent d'ici s'affiche tel quel.
-  themes: { Calculus: "الباك", Probability: "الاحتمالات", Investing: "الاستثمار" },
+  themes: { Baccalaureate: "الباك", Probability: "الاحتمالات", Investing: "الاستثمار" },
 
   // Une ligne par PDF. « darija » est le grand titre, « titre » le petit titre anglais. Dépose le fichier à côté des autres, sans dossier.
   fiches: [
-    { darija: "الاشتقاق؟", titre: "The derivative", theme: "Calculus", fichier: "derivee.pdf" },
+    { darija: "النهايات: علاش ⁦0/0⁩ ما كتعني والو؟", titre: "Limits and indeterminate forms", theme: "Baccalaureate", fichier: "limits.pdf" },
+    { darija: "TVI: كيفاش تعرف بلي الحل كاين؟", titre: "The intermediate value theorem", theme: "Baccalaureate", fichier: "ivt.pdf" },
+    { darija: "الاشتقاق و الدالة الأصلية: شنو العلاقة؟", titre: "Derivative and primitive", theme: "Baccalaureate", fichier: "derivee.pdf" },
+    { darija: "دراسة دالة كاملة: خطوة بخطوة", titre: "The complete study of a function", theme: "Baccalaureate", fichier: "function-study.pdf" },
+    { darija: "ln و exp: وحدة كتعكس الأخرى", titre: "Logarithm and exponential", theme: "Baccalaureate", fichier: "ln-exp.pdf" },
+    { darija: "المعادلات التفاضلية: شكون هي الدالة؟", titre: "Differential equations", theme: "Baccalaureate", fichier: "differential-equations.pdf" },
+    { darija: "الأعداد العقدية: الضرب هو الدوران", titre: "Complex numbers", theme: "Baccalaureate", fichier: "complex-numbers.pdf" },
     { darija: "test طلع positif: واش بصح راك مريض؟", titre: "The positive medical test", theme: "Probability", fichier: "medical-test.pdf" },
     { darija: "تلاتة ديال البيبان: تبدل الاختيار ولا لا ؟", titre: "Monty Hall", theme: "Probability", fichier: "monty-hall.pdf" },
     { darija: "المفارقة ديال جوج ديال les enveloppes", titre: "The two envelopes", theme: "Probability", fichier: "two-envelopes.pdf" },
@@ -36,7 +42,13 @@ const SITE = {
 
   // Une ligne par simulation. Un écran par thème, dans l'ordre ci-dessous.
   simulations: [
-    { darija: "الاشتقاق؟", titre: "The secant becomes a tangent", theme: "Calculus", fichier: "derivee.html" },
+    { darija: "النهايات: علاش ⁦0/0⁩ ما كتعني والو؟", titre: "Limits and indeterminate forms", theme: "Baccalaureate", fichier: "limits.html" },
+    { darija: "TVI: كيفاش تعرف بلي الحل كاين؟", titre: "The intermediate value theorem", theme: "Baccalaureate", fichier: "ivt.html" },
+    { darija: "الاشتقاق و الدالة الأصلية: شنو العلاقة؟", titre: "Derivative and primitive", theme: "Baccalaureate", fichier: "derivee.html" },
+    { darija: "دراسة دالة كاملة: خطوة بخطوة", titre: "The complete study of a function", theme: "Baccalaureate", fichier: "function-study.html" },
+    { darija: "ln و exp: وحدة كتعكس الأخرى", titre: "Logarithm and exponential", theme: "Baccalaureate", fichier: "ln-exp.html" },
+    { darija: "المعادلات التفاضلية: شكون هي الدالة؟", titre: "Differential equations", theme: "Baccalaureate", fichier: "differential-equations.html" },
+    { darija: "الأعداد العقدية: الضرب هو الدوران", titre: "Complex numbers", theme: "Baccalaureate", fichier: "complex-numbers.html" },
     { darija: "test طلع positif: واش بصح راك مريض؟", titre: "The positive medical test", theme: "Probability", fichier: "medical-test.html" },
     { darija: "تلاتة ديال البيبان: تبدل الاختيار ولا لا ؟", titre: "The three doors", theme: "Probability", fichier: "monty-hall.html" },
     { darija: "المفارقة ديال جوج ديال les enveloppes", titre: "The two envelopes", theme: "Probability", fichier: "two-envelopes.html" },

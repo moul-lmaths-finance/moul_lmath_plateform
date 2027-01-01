@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The intermediate value theorem (TVI) | Moul lMathFi</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="contenu.js?v=21"></script>
+<link rel="stylesheet" href="style.css?v=21">
+<script defer src="mathjax.js"></script>
+</head>
+<body>
+<header class="haut"><div class="page"><a data-retour href="index.html#simulations">← All simulations</a><a class="marque" data-accueil href="index.html"><img src="logo.svg" alt="Moul lMathFi" width="94" height="50"></a></div></header>
+<main class="page sim">
+<h1><span class="darija" dir="rtl" lang="ary">TVI: كيفاش تعرف بلي الحل كاين؟</span><small>The intermediate value theorem (TVI)</small></h1>
+<p>How can you be sure that f(x) = k has a solution without solving it? Check that the curve has no jump.</p>
+<div class="panneau"><div id="choix"></div><canvas id="g" role="img" aria-label="Curve, level k and the interval that contains a solution"></canvas><div class="legende"><span><i style="background:var(--trace)"></i>Curve of f</span><span><i style="background:var(--accent)"></i>Level k and solutions</span></div><p class="resultat" id="r" aria-live="polite"></p><p id="detail" class="detail"></p><div class="reglages"><label>Level k, from f(a) to f(b) <output></output><input type="range" id="p" min="1" max="99" step="1" value="25" data-u="%" data-d="0"></label></div><div class="boutons" style="margin-top:14px"><button type="button" class="bouton" id="couper">Cut the interval in half</button><button type="button" class="bouton leger" id="zero">Start again</button></div></div>
+<div class="formule"><h2>The formula</h2><p>If \(f\) is continuous on \([a,b]\) and \(k\) is between \(f(a)\) and \(f(b)\), then there is at least one \(\alpha\) in \([a,b]\) with:</p><p class='eq'>\[ f(\alpha)=k \]</p><p>If \(f\) is also strictly monotone, this \(\alpha\) is unique. Each cut (bisection) halves the interval:</p><p class='eq'>\[ \text{width after }n\text{ cuts}=\frac{b-a}{2^n} \]</p><p class="vers-fiche"><a class="bouton leger" href="ivt.pdf">One-page note (PDF)</a></p></div>
+</main>
+<script src="graphe.js?v=21"></script>
+<script src="outils.js?v=21"></script>
+<script src="ivt.js?v=21"></script>
+<script src="stats.js?v=21"></script>
+</body>
+</html>

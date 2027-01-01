@@ -6,8 +6,8 @@
 <title>The positive medical test | Moul lMathFi</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="contenu.js?v=20"></script>
-<link rel="stylesheet" href="style.css?v=20">
+<script src="contenu.js?v=21"></script>
+<link rel="stylesheet" href="style.css?v=21">
 <script defer src="mathjax.js"></script>
 </head>
 <body>
@@ -18,9 +18,9 @@
 <div class="panneau"><canvas id="g" role="img" aria-label="1,000 people, sick or healthy, with their test result"></canvas><div class="legende"><span><i style="background:var(--accent)"></i>Sick, positive</span><span><i style="background:var(--trace)"></i>Healthy, positive (false alarm)</span><span><i style="background:var(--encre)"></i>Sick, negative (missed)</span><span><i style="background:var(--trait)"></i>Healthy, negative</span></div><div class="boutons" style="margin-top:14px"><button type="button" class="bouton" id="trier">Keep only the positives</button></div><div class="reglages"><label>People who are sick <output></output><input type="range" id="prev" min="0.1" max="20" step="0.1" value="1" data-u="%" data-d="1"></label><label>Sick people detected <output></output><input type="range" id="sens" min="50" max="100" step="1" value="99" data-u="%" data-d="0"></label><label>False alarms among healthy people <output></output><input type="range" id="fp" min="0" max="20" step="0.5" value="5" data-u="%" data-d="1"></label></div><p class="resultat" id="r" aria-live="polite"></p><p id="detail" class="detail"></p></div>
 <div class="formule"><h2>The formula</h2><p>Bayes' formula compares the true positives with all the positives:</p><p class='eq'>\[ P(\text{sick}\mid +)=\frac{p\,s}{p\,s+(1-p)\,f} \]</p><p>\(p\): share of sick people, \(s\): share of sick people detected, \(f\): false alarm rate.</p><p class="vers-fiche"><a class="bouton leger" href="medical-test.pdf">One-page note (PDF)</a></p></div>
 </main>
-<script src="graphe.js?v=20"></script>
-<script src="outils.js?v=20"></script>
-<script src="medical-test.js?v=20"></script>
-<script src="stats.js?v=20"></script>
+<script src="graphe.js?v=21"></script>
+<script src="outils.js?v=21"></script>
+<script src="medical-test.js?v=21"></script>
+<script src="stats.js?v=21"></script>
 </body>
 </html>

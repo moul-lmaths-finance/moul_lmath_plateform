@@ -12,6 +12,24 @@ document.getElementById("insta").href = SITE.instagram;
 
 /* Petit dessin en haut de chaque carte. Une simulation sans dessin ici s'affiche simplement sans image. */
 const apercus = {
+  "limits.html"(cv) {
+    const g = graphe(cv, { x: [-14, 14], y: [-.45, 1.3], nu: true }); g.ligne([[-14, 1], [14, 1]], "--accent", 1.6, [5, 5]); g.courbe(x => Math.abs(x) < 1e-6 ? 1 : Math.sin(x) / x, "--trace", 2.6); g.point(0, 1, "--accent", 5);
+  },
+  "ivt.html"(cv) {
+    const g = graphe(cv, { x: [-2.3, 2.3], y: [-4, 5], nu: true }); g.ligne([[-2.3, .6], [2.3, .6]], "--accent", 1.8, [6, 5]); g.courbe(x => .6 * x ** 3 - .3 * x + .2, "--trace", 2.8); g.point(1.03, .6, "--accent", 5);
+  },
+  "function-study.html"(cv) {
+    const g = graphe(cv, { x: [-2.3, 2.3], y: [-3.4, 3.4], nu: true }), f = x => x ** 3 - 3 * x; g.ligne([[-1.7, 2], [-.3, 2]], "--encre", 1.6); g.ligne([[.3, -2], [1.7, -2]], "--encre", 1.6); g.courbe(f, "--trace", 2.8); g.point(-1, 2, "--accent", 4.5); g.point(1, -2, "--accent", 4.5);
+  },
+  "ln-exp.html"(cv) {
+    const g = graphe(cv, { x: [-3, 4], y: [-3, 4], nu: true }); g.ligne([[-3, -3], [4, 4]], "--maille", 1.4, [5, 5]); g.courbe(Math.exp, "--trace", 2.6); g.ligne(Array.from({ length: 90 }, (_, i) => [Math.exp(-3.2 + i * .053), -3.2 + i * .053]), "--accent", 2.6);
+  },
+  "differential-equations.html"(cv) {
+    const g = graphe(cv, { x: [0, 5], y: [-3.4, 3.4], nu: true }); for (const c of [-3, -1.5, 1.5, 3]) g.courbe(x => c * Math.exp(-.8 * x), c === 3 ? "--trace" : "--maille", c === 3 ? 2.8 : 1.5); g.ligne([[0, 0], [5, 0]], "--accent", 1.8, [6, 5]);
+  },
+  "complex-numbers.html"(cv) {
+    const r = cv.clientWidth / cv.clientHeight, g = graphe(cv, { x: [-1.3 * r, 1.3 * r], y: [-1.3, 1.3], nu: true }); g.ligne(Array.from({ length: 73 }, (_, i) => [Math.cos(i * 5 * Math.PI / 180), Math.sin(i * 5 * Math.PI / 180)]), "--maille", 1.5); for (const [t, c] of [[25, "--trace"], [115, "--accent"]]) { const z = [Math.cos(t * Math.PI / 180), Math.sin(t * Math.PI / 180)]; g.ligne([[0, 0], z], c, 2.6); g.point(...z, c, 4.5); }
+  },
   "medical-test.html"(cv) {
     const g = graphe(cv, { x: [0, 12], y: [0, 8], nu: true }); for (let i = 0; i < 96; i++) g.point(i % 12 + .5, Math.floor(i / 12) + .5, [17, 70].includes(i) ? "--accent" : [5, 31, 44, 58, 83, 90].includes(i) ? "--trace" : "--trait", 2.4);
   },
@@ -46,9 +64,7 @@ const apercus = {
     const g = graphe(cv, { x: [0, 10], y: [-1.6, 2], nu: true }), f = x => Math.sin(x * .9) * .8 + .25 * Math.sin(x * 3.1) + .1 * x - .5; g.courbe(f, "--trace", 6); g.ligne(Array.from({ length: 14 }, (_, i) => [i * 10 / 13, f(i * 10 / 13)]), "--accent", 2);
   },
   "derivee.html"(cv) {
-    const g = graphe(cv, { x: [-2.6, 4], y: [-1.6, 7], nu: true }), f = x => x * x;
-    for (const h of [1.5, 1, .5]) g.courbe(x => 1 + (2 + h) * (x - 1), "--trait", 1.5);
-    g.courbe(f, "--trace", 3); g.courbe(x => 2 * x - 1, "--accent", 2.5); g.point(1, 1, "--encre", 5);
+    const g = graphe(cv, { x: [-.4, 3.3], y: [-1, 8], nu: true }), f = x => .7 * x * x + .4, p = Array.from({ length: 30 }, (_, i) => 2 * i / 29); g.aire(p.map(x => [x, f(x)]), p.map(x => [x, 0]), "--trace", .4); g.courbe(x => f(2) + 2.8 * (x - 2), "--accent", 2); g.courbe(f, "--trace", 2.8); g.point(2, f(2), "--encre", 4.5);
   },
   "monty-hall.html"(cv) {
     const g = graphe(cv, { x: [0, 10], y: [0, 5], nu: true });
